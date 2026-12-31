@@ -1,0 +1,2349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn thi Cuối kỳ Nhi khoa — Ngân hàng 8.000 câu MCQ</title>
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              bg: '#F3F6FA',
+              teal: '#0F766E',
+              tealHover: '#0D9488',
+              tealLight: '#CCFBF1',
+              sky: '#0369A1',
+              skyLight: '#E0F2FE',
+              emerald: '#059669',
+              rose: '#DC2626',
+              amber: '#D97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background-color: #F3F6FA;
+      color: #0F172A;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+    /* Pulse animation for timer < 5 min */
+    @keyframes timerPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.78; transform: scale(1.03); }
+    }
+    .timer-urgent {
+      animation: timerPulse 1s ease-in-out infinite;
+    }
+    /* Smooth fade-in for view changes */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-fade {
+      animation: fadeIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- ===================== HEADER & TOP NAV ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-clinical-teal to-clinical-sky flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">
+              Ôn thi Cuối kỳ Nhi khoa
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 truncate">
+              Ngân hàng 8.000 câu MCQ · <span id="headerLoadedBadge" class="font-semibold text-clinical-teal">100 / 8.000</span> đã nạp
+            </p>
+          </div>
+        </div>
+
+        <!-- Desktop Nav Tabs -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
+          <button data-tab="dashboard" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Tổng quan
+          </button>
+          <button data-tab="practice" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            Luyện tập
+          </button>
+          <button data-tab="exam" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            Thi thử
+          </button>
+          <button data-tab="history" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Lịch sử thi
+          </button>
+          <button data-tab="bank" class="nav-tab px-3.5 py-2 rounded-xl text-sm font-medium transition-all flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+            Kho 8.000 câu &amp; Nhập JSON
+          </button>
+        </nav>
+
+        <!-- Storage indicator -->
+        <div class="hidden sm:flex items-center gap-2 shrink-0">
+          <span id="storageBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            IndexedDB
+          </span>
+        </div>
+      </div>
+
+      <!-- Mobile / Tablet Scrollable Tabs -->
+      <nav class="flex lg:hidden items-center gap-1.5 overflow-x-auto pb-2.5 pt-0.5 no-scrollbar" aria-label="Điều hướng di động">
+        <button data-tab="dashboard" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Tổng quan</button>
+        <button data-tab="practice" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Luyện tập</button>
+        <button data-tab="exam" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Thi thử</button>
+        <button data-tab="history" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Lịch sử thi</button>
+        <button data-tab="bank" class="nav-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium transition-all">Kho 8.000 câu &amp; Nhập JSON</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-6">
+    <!-- Loading state -->
+    <div id="appLoading" class="flex flex-col items-center justify-center py-24 text-slate-500">
+      <div class="w-10 h-10 border-4 border-teal-200 border-t-clinical-teal rounded-full animate-spin mb-4"></div>
+      <p class="text-sm font-medium">Đang khởi tạo cơ sở dữ liệu Nhi khoa (8.000 câu)...</p>
+    </div>
+
+    <!-- Views container -->
+    <div id="view-dashboard" class="view-section hidden view-fade"></div>
+    <div id="view-practice" class="view-section hidden view-fade"></div>
+    <div id="view-exam" class="view-section hidden view-fade"></div>
+    <div id="view-history" class="view-section hidden view-fade"></div>
+    <div id="view-bank" class="view-section hidden view-fade"></div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Ôn thi Cuối kỳ Nhi khoa — Ngân hàng 8.000 câu MCQ · Lưu trữ cục bộ an toàn trên trình duyệt (IndexedDB).</p>
+      <p class="flex items-center gap-3">
+        <span>Phím tắt luyện tập: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-semibold">1-4</kbd> chọn · <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-semibold">Enter</kbd>/<kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-semibold">→</kbd> câu tiếp</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================== TOAST CONTAINER ===================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-3 sm:px-0"></div>
+
+  <!-- ===================== GLOBAL MODAL ===================== -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div id="modalCard" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+        <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-slate-900">Thông báo</h3>
+        <button id="modalCloseBtn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Đóng">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modalBody" class="px-5 py-4 overflow-y-auto text-sm text-slate-700"></div>
+      <div id="modalFooter" class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2.5 flex-wrap"></div>
+    </div>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS: EXACT 38 LESSONS & 100 VERBATIM INITIAL QUESTIONS
+    // =========================================================================
+    const MAX_SLOTS = 8000;
+    const DB_NAME = 'nhi_khoa_8000_db';
+    const DB_VERSION = 1;
+
+    const LESSONS = [
+      {"id":1,"title":"Sự tăng trưởng thể chất ở trẻ em"},
+      {"id":2,"title":"Phát triển tinh thần vận động trẻ em"},
+      {"id":3,"title":"Đặc điểm hệ thần kinh trẻ em"},
+      {"id":4,"title":"Viêm màng não mủ trẻ em"},
+      {"id":5,"title":"Chẩn đoán và xử trí co giật do sốt ở trẻ em"},
+      {"id":6,"title":"Dinh dưỡng trẻ em"},
+      {"id":7,"title":"Đặc điểm hệ tiêu hóa trẻ em"},
+      {"id":8,"title":"Suy dinh dưỡng protein - năng lượng trẻ em"},
+      {"id":9,"title":"Bệnh tiêu chảy cấp ở trẻ em"},
+      {"id":10,"title":"Táo bón ở trẻ em"},
+      {"id":11,"title":"Lỵ trực trùng"},
+      {"id":12,"title":"Tiêu chảy kéo dài"},
+      {"id":13,"title":"Đặc điểm hệ nội tiết trẻ em"},
+      {"id":14,"title":"Bướu giáp đơn ở trẻ em"},
+      {"id":15,"title":"Suy giáp bẩm sinh"},
+      {"id":16,"title":"Tăng sản tuyến thượng thận bẩm sinh"},
+      {"id":17,"title":"Sốt xuất huyết Dengue"},
+      {"id":18,"title":"Chương trình tiêm chủng mở rộng"},
+      {"id":19,"title":"Chương trình lồng ghép và chăm sóc trẻ bệnh (IMCI)"},
+      {"id":20,"title":"Tiếp cận cấp cứu cơ bản trẻ em"},
+      {"id":21,"title":"Đặc điểm trẻ sơ sinh đủ tháng"},
+      {"id":22,"title":"Trẻ sơ sinh non tháng"},
+      {"id":23,"title":"Chăm sóc thường quy trẻ sơ sinh"},
+      {"id":24,"title":"Nhiễm trùng sơ sinh do vi khuẩn"},
+      {"id":25,"title":"Đặc điểm hệ tuần hoàn trẻ em"},
+      {"id":26,"title":"Bệnh tim bẩm sinh tím"},
+      {"id":27,"title":"Bệnh Kawasaki ở trẻ em"},
+      {"id":28,"title":"Đặc điểm hệ tạo máu trẻ em"},
+      {"id":29,"title":"Thiếu máu thiếu sắt ở trẻ em"},
+      {"id":30,"title":"Bệnh thalassemia"},
+      {"id":31,"title":"Hội chứng xuất huyết ở trẻ em"},
+      {"id":32,"title":"Đặc điểm hệ da - cơ xương trẻ em"},
+      {"id":33,"title":"Đặc điểm giải phẫu và sinh lí hệ hô hấp trẻ em"},
+      {"id":34,"title":"Khó thở cấp ở trẻ em"},
+      {"id":35,"title":"Các bệnh lí nhiễm khuẩn hô hấp cấp tính ở trẻ em"},
+      {"id":36,"title":"Đặc điểm hệ tiết niệu trẻ em"},
+      {"id":37,"title":"Viêm cầu thận cấp sau nhiễm liên cầu"},
+      {"id":38,"title":"Hội chứng thận hư"}
+    ];
+
+    const LESSON_MAP = Object.fromEntries(LESSONS.map(l => [l.id, l.title]));
+
+    // Exact 100 verbatim questions (IDs 1–100) — DO NOT ALTER
+    const INITIAL_QUESTIONS = [
+  {"id":1,"lessonId":1,"question":"Một trẻ đủ tháng khỏe mạnh có cân nặng lúc sinh là 3,2 kg. Theo quy luật tăng trưởng thể chất bình thường, cân nặng ước tính của trẻ khi được 12 tháng tuổi là khoảng bao nhiêu?","options":["Khoảng 6,4 kg (gấp đôi cân nặng lúc sinh).","Khoảng 9,6 kg (gấp ba cân nặng lúc sinh).","Khoảng 12,8 kg (gấp bốn cân nặng lúc sinh).","Khoảng 8,0 kg (tăng thêm 4,8 kg trong năm đầu)."],"answer":1,"explanation":"Trẻ đủ tháng khỏe mạnh thường tăng gấp đôi cân nặng lúc sinh khi được 4–5 tháng tuổi và tăng gấp ba khi tròn 12 tháng tuổi."},
+  {"id":2,"lessonId":1,"question":"Khi đánh giá nhân trắc cho một bé gái 18 tháng tuổi đến khám định kỳ tại trạm y tế, tư thế chuẩn để đo kích thước dọc cơ thể là tư thế nào?","options":["Đo chiều cao đứng không mang giày trên thước đo đứng.","Đo chiều dài nằm ngửa trên thước đo chiều dài chuyên dụng.","Đo chiều cao ngồi trên ghế chuẩn có điểm tựa lưng thẳng.","Đo sải tay hai bên rồi quy đổi tương đương theo tuổi."],"answer":1,"explanation":"Với trẻ dưới 24 tháng tuổi (hoặc chưa đứng vững), quy chuẩn WHO bắt buộc đo chiều dài nằm ngửa bằng thước đo nằm."},
+  {"id":3,"lessonId":1,"question":"Chỉ số vòng đầu trung bình ở trẻ sơ sinh đủ tháng khỏe mạnh lúc mới chào đời là khoảng bao nhiêu và tốc độ tăng nhanh nhất vào giai đoạn nào?","options":["Khoảng 33–35 cm và tăng nhanh nhất trong năm đầu tiên.","Khoảng 28–30 cm và tăng nhanh nhất trong năm thứ hai.","Khoảng 38–40 cm và tăng nhanh nhất trong giai đoạn mẫu giáo.","Khoảng 30–32 cm và tăng nhanh nhất trong giai đoạn tiền dậy thì."],"answer":0,"explanation":"Vòng đầu trẻ đủ tháng lúc sinh trung bình 33–35 cm và tăng khoảng 12 cm trong năm đầu do tốc độ phát triển rất nhanh của não bộ."},
+  {"id":4,"lessonId":2,"question":"Một bé trai 6 tháng tuổi được mẹ đưa đi khám sức khỏe định kỳ. Mốc phát triển vận động thô nào sau đây là phù hợp nhất với lứa tuổi của trẻ?","options":["Tự đi chập chững được vài bước mà không cần người vịn.","Lật được cả hai chiều và có thể ngồi khi có điểm tựa.","Đứng vững một mình trong khoảng thời gian vài giây ngắn.","Leo cầu thang bằng cách bước từng chân vịn vào tay vịn."],"answer":1,"explanation":"Trẻ 6 tháng tuổi bình thường đã biết lật cả hai chiều (sấp sang ngửa và ngửa sang sấp) và ngồi được khi có nâng đỡ hoặc chống tay."},
+  {"id":5,"lessonId":2,"question":"Một bé gái 24 tháng tuổi chưa nói được từ đơn nào, không giao tiếp bằng mắt, không chỉ tay vào đồ vật mình thích và hay chơi xoay tròn một bánh xe ô tô. Chẩn đoán cần nghĩ tới đầu tiên là gì?","options":["Chậm nói đơn thuần do môi trường gia đình sử dụng song ngữ.","Rối loạn phổ tự kỷ cần tầm soát và can thiệp sớm chuyên khoa.","Bại não thể co cứng mức độ nhẹ do thiếu oxy khi sinh.","Rối loạn giảm chú ý tăng động khởi phát sớm ở lứa tuổi nhỏ."],"answer":1,"explanation":"Sự kết hợp giữa chậm ngôn ngữ, giảm giao tiếp mắt, không biết chỉ tay chia sẻ và hành vi rập khuôn là dấu hiệu cờ đỏ của rối loạn phổ tự kỷ."},
+  {"id":6,"lessonId":2,"question":"Dấu hiệu cờ đỏ nào sau đây ở trẻ 18 tháng tuổi đòi hỏi bác sĩ phải chuyển khám chuyên khoa đánh giá chậm phát triển vận động ngay?","options":["Trẻ chưa biết tự đi vững độc lập một mình không cần vịn.","Trẻ chưa biết chạy nhảy nhanh hoặc đá quả bóng ra phía trước.","Trẻ chưa biết tự cởi hoàn toàn áo thun khi đi tắm buổi tối.","Trẻ chưa biết vẽ hình tròn khép kín bằng bút sáp màu."],"answer":0,"explanation":"Hầu hết trẻ biết đi độc lập quanh 12–15 tháng; không thể đi vững ở mốc 18 tháng là dấu hiệu báo động chậm phát triển vận động thô."},
+  {"id":7,"lessonId":3,"question":"Vì sao ở trẻ sơ sinh và trẻ nhũ nhi, quá trình nhiễm khuẩn huyết dễ dẫn đến viêm màng não hơn so với người lớn và trẻ lớn?","options":["Do hàng rào máu não ở trẻ nhỏ còn chưa hoàn thiện về cấu trúc.","Do lượng dịch não tủy ở trẻ nhỏ nhiều gấp đôi so với người lớn.","Do tế bào thần kinh đệm ở trẻ nhỏ không có khả năng phân chia.","Do áp lực nội sọ nền ở trẻ nhỏ luôn cao hơn so với người lớn."],"answer":0,"explanation":"Ở trẻ sơ sinh và nhũ nhi, hàng rào máu não còn lỏng lẻo, tính thấm cao nên vi khuẩn từ máu dễ xâm nhập vào khoang dưới nhện."},
+  {"id":8,"lessonId":3,"question":"Thóp trước (thóp lớn) ở một trẻ phát triển bình thường sẽ đóng kín vào khoảng độ tuổi nào sau đây?","options":["Khoảng từ 2 đến 4 tháng tuổi sau khi trẻ sinh ra.","Khoảng từ 12 đến 18 tháng tuổi sau khi trẻ sinh ra.","Khoảng từ 24 đến 30 tháng tuổi sau khi trẻ sinh ra.","Khoảng từ 36 đến 42 tháng tuổi sau khi trẻ sinh ra."],"answer":1,"explanation":"Thóp sau thường đóng sớm lúc 2–3 tháng tuổi, trong khi thóp trước đóng kín trong khoảng 12–18 tháng tuổi."},
+  {"id":9,"lessonId":3,"question":"Khi khám thần kinh ở một trẻ 3 tháng tuổi khỏe mạnh, bác sĩ ghi nhận dấu hiệu Babinski dương tính hai bên. Nhận định nào sau đây là chính xác nhất?","options":["Đây là biểu hiện tổn thương bó tháp cấp tính cần chụp MRI não.","Đây là hiện tượng sinh lý bình thường do chưa myelin hóa hoàn toàn.","Đây là dấu hiệu gợi ý xuất huyết dưới nhện mức độ nhẹ ở trẻ.","Đây là biểu hiện của hội chứng tăng áp lực nội sọ giai đoạn sớm."],"answer":1,"explanation":"Ở trẻ dưới 12–24 tháng tuổi, bó tháp chưa được myelin hóa đầy đủ nên phản xạ Babinski có thể dương tính hai bên một cách sinh lý."},
+  {"id":10,"lessonId":4,"question":"Tác nhân vi khuẩn thường gặp nhất gây viêm màng não mủ ở trẻ em từ 2 tháng tuổi đến 5 tuổi trong cộng đồng chưa tiêm đủ vắc xin là nhóm nào?","options":["Streptococcus pneumoniae và Haemophilus influenzae type b.","Streptococcus nhóm B và Listeria monocytogenes sơ sinh.","Mycoplasma pneumoniae và Chlamydia trachomatis hô hấp.","Pseudomonas aeruginosa và Acinetobacter baumannii."],"answer":0,"explanation":"Ở nhóm tuổi 2 tháng – 5 tuổi, phế cầu (S. pneumoniae), Hib và não mô cầu là ba căn nguyên hàng đầu gây viêm màng não mủ."},
+  {"id":11,"lessonId":4,"question":"Kết quả xét nghiệm dịch não tủy nào sau đây điển hình nhất cho chẩn đoán viêm màng não mủ cấp tính do vi khuẩn?","options":["Dịch trong, bạch cầu tăng nhẹ ưu thế lympho, đường bình thường.","Dịch đục, bạch cầu tăng cao ưu thế đa nhân trung tính, đường giảm thấp.","Dịch vàng chanh, tế bào bình thường, protein tăng rất cao đơn độc.","Dịch hồng đều 3 ống, không đông, đường dịch não tủy tăng cao."],"answer":1,"explanation":"Viêm màng não mủ có dịch não tủy đục, tăng bạch cầu ưu thế đa nhân trung tính, tăng protein và giảm glucose (thường < 2/3 đường máu)."},
+  {"id":12,"lessonId":4,"question":"Một bé trai 3 tuổi sốt cao, nôn vọt, cổ cứng và hôn mê kèm phù gai thị khi soi đáy mắt. Quyết định xử trí an toàn và ưu tiên nhất lúc này là gì?","options":["Chọc dò tủy sống ngay lập tức trước khi dùng bất kỳ thuốc nào.","Khởi trị kháng sinh tĩnh mạch ngay và trì hoãn chọc dò tủy sống.","Chờ kết quả cấy máu sau 48 giờ rồi mới bắt đầu chọn kháng sinh.","Chỉ dùng thuốc hạ sốt đường uống và theo dõi tri giác mỗi 6 giờ."],"answer":1,"explanation":"Khi có dấu hiệu tăng áp lực nội sọ nặng (hôn mê, phù gai thị), phải hoãn chọc dò tủy sống để tránh tụt kẹt hạnh nhân tiểu não nhưng tuyệt đối không được trì hoãn kháng sinh tĩnh mạch."},
+  {"id":13,"lessonId":5,"question":"Tiêu chuẩn nào sau đây giúp phân loại một cơn co giật do sốt ở trẻ 2 tuổi là co giật do sốt đơn thuần?","options":["Cơn toàn thể, kéo dài dưới 15 phút, không tái phát trong 24 giờ.","Cơn cục bộ nửa người, kéo dài dưới 10 phút, kèm liệt thoáng qua.","Cơn toàn thể, kéo dài 25 phút, tái phát hai lần trong cùng ngày.","Cơn cục bộ ở chi trên, xảy ra khi trẻ đang có dấu màng não rõ."],"answer":0,"explanation":"Co giật do sốt đơn thuần gồm 3 đặc điểm: cơn toàn thể, thời gian < 15 phút và chỉ xảy ra 1 lần duy nhất trong 24 giờ."},
+  {"id":14,"lessonId":5,"question":"Một bé trai 18 tháng tuổi đang lên cơn co giật toàn thể do sốt đã kéo dài 6 phút tại phòng cấp cứu. Biện pháp xử trí cắt cơn ban đầu ưu tiên nhất là gì?","options":["Đặt cây gỗ cứng giữa hai hàm răng để đề phòng trẻ cắn lưỡi.","Đảm bảo đường thở, cho thở oxy và dùng benzodiazepin cắt cơn.","Tiêm bắp ngay phenobarbital liều cao kết hợp truyền mannitol.","Lau mát toàn thân bằng nước đá lạnh để hạ nhiệt độ thật nhanh."],"answer":1,"explanation":"Cơn co giật kéo dài trên 5 phút cần ưu tiên bảo đảm ABC (đường thở, thở oxy) và cắt cơn bằng benzodiazepin (diazepam hoặc midazolam)."},
+  {"id":15,"lessonId":5,"question":"Khi tư vấn cho phụ huynh có con vừa xuất viện sau cơn co giật do sốt đơn thuần, thông tin nào sau đây là chính xác và hữu ích nhất?","options":["Bệnh chắc chắn sẽ tiến triển thành động kinh nặng khi trẻ lớn.","Cần cho trẻ uống thuốc chống động kinh dự phòng liên tục 2 năm.","Cơn đơn thuần tiên lượng lành tính nhưng vẫn có nguy cơ tái phát khi sốt.","Dùng hạ sốt thật sớm sẽ ngăn ngừa được hoàn toàn mọi cơn co giật."],"answer":2,"explanation":"Co giật do sốt đơn thuần có tiên lượng tốt, nguy cơ động kinh thấp; thuốc hạ sốt giúp trẻ dễ chịu nhưng không chắc chắn phòng ngừa được tái phát cơn giật."},
+  {"id":16,"lessonId":6,"question":"Theo khuyến cáo của Tổ chức Y tế Thế giới (WHO) và Bộ Y tế, thời gian nên cho trẻ bú mẹ hoàn toàn là bao lâu?","options":["Trong vòng 3 tháng đầu đời rồi bắt đầu cho trẻ uống nước lọc.","Trong vòng 6 tháng đầu đời trước khi bắt đầu cho trẻ ăn dặm.","Trong vòng 9 tháng đầu đời rồi mới bắt đầu tập ăn bột loãng.","Trong vòng 12 tháng đầu đời không cần bổ sung bất kỳ thức ăn nào."],"answer":1,"explanation":"WHO khuyến cáo nuôi con bằng sữa mẹ hoàn toàn trong 6 tháng đầu đời, sau đó ăn bổ sung hợp lý và tiếp tục bú mẹ đến 24 tháng hoặc hơn."},
+  {"id":17,"lessonId":6,"question":"Một bé gái 6 tuổi khỏe mạnh có cân nặng 22 kg. Theo công thức Holliday-Segar, tổng nhu cầu dịch duy trì cơ bản mỗi ngày của trẻ là bao nhiêu?","options":["1.240 mL mỗi ngày.","1.440 mL mỗi ngày.","1.540 mL mỗi ngày.","1.640 mL mỗi ngày."],"answer":2,"explanation":"Theo Holliday-Segar: 10 kg đầu × 100 = 1.000 mL; 10 kg tiếp × 50 = 500 mL; 2 kg còn lại × 20 = 40 mL → Tổng cộng 1.540 mL/ngày."},
+  {"id":18,"lessonId":6,"question":"Khi bắt đầu cho trẻ tròn 6 tháng tuổi tập ăn dặm (ăn bổ sung), nguyên tắc thực hành nào sau đây là đúng nhất?","options":["Cho trẻ ăn ngay khẩu phần đặc giống người lớn để nhanh tăng cân.","Tập ăn từ loãng đến đặc, từ ít đến nhiều và đủ bốn nhóm chất.","Nêm đầy đủ muối và nước mắm đậm đà để kích thích trẻ ăn ngon miệng.","Ngưng hoàn toàn sữa mẹ ngay khi trẻ bắt đầu ăn được một chén bột."],"answer":1,"explanation":"Ăn dặm đúng cách phải tuân theo nguyên tắc từ ít đến nhiều, từ loãng đến đặc, đa dạng 4 nhóm thực phẩm và không nêm mặn cho trẻ dưới 1 tuổi."},
+  {"id":19,"lessonId":7,"question":"Một trẻ bình thường khi mọc đầy đủ bộ răng sữa sẽ có tổng cộng bao nhiêu chiếc răng ở cả hai hàm?","options":["Tổng cộng 16 chiếc răng sữa.","Tổng cộng 18 chiếc răng sữa.","Tổng cộng 20 chiếc răng sữa.","Tổng cộng 24 chiếc răng sữa."],"answer":2,"explanation":"Bộ răng sữa đầy đủ ở trẻ em gồm 20 chiếc (10 răng hàm trên và 10 răng hàm dưới), thường hoàn tất lúc 24–30 tháng tuổi."},
+  {"id":20,"lessonId":7,"question":"Yếu tố giải phẫu và sinh lý nào sau đây khiến trẻ nhũ nhi rất dễ bị nôn trớ và trào ngược dạ dày thực quản sinh lý sau bữa bú?","options":["Dạ dày nằm ngang, cơ vòng thực quản dưới còn yếu và thể tích nhỏ.","Dạ dày nằm dọc hẳn xuống hố chậu và cơ thắt môn vị luôn mở rộng.","Chiều dài thực quản rất dài và nhu động ruột già tăng mạnh sau bú.","Tiết quá nhiều acid dịch vị kèm giảm hấp thu nước ở đoạn hồi tràng."],"answer":0,"explanation":"Ở trẻ nhũ nhi, dạ dày nằm ngang, dung tích nhỏ, góc His tù và cơ vòng thực quản dưới chưa trưởng thành nên rất dễ trớ sữa."},
+  {"id":21,"lessonId":7,"question":"Một trẻ sơ sinh non tháng 31 tuần thường gặp tình trạng tiêu hóa kém chất béo so với trẻ lớn. Nguyên nhân chính dẫn đến đặc điểm này là gì?","options":["Do thiếu hụt đồng thời muối mật và hoạt tính men lipase tụy.","Do chiều dài ruột non ở trẻ non tháng dài hơn so với người lớn.","Do tuyến nước bọt tiết ra quá nhiều men amylase làm bất hoạt mỡ.","Do lớp nhung mao ruột non ở trẻ non tháng tiết quá nhiều nhầy."],"answer":0,"explanation":"Ở trẻ sơ sinh đặc biệt là trẻ non tháng, tổng hợp và dự trữ muối mật ở gan cũng như bài tiết lipase tụy còn hạn chế nên hấp thu mỡ kém hơn."},
+  {"id":22,"lessonId":8,"question":"Một bé trai 2 tuổi có cân nặng theo chiều cao (CN/CC) là -2,7 SD và chiều cao theo tuổi (CC/T) là -0,6 SD. Kết luận phân loại dinh dưỡng nào sau đây là chính xác nhất?","options":["Suy dinh dưỡng thể thấp còi (thiếu dinh dưỡng mạn tính kéo dài).","Suy dinh dưỡng thể gầy còm (thiếu dinh dưỡng cấp tính hiện tại).","Suy dinh dưỡng phối hợp cả hai thể gầy còm và thấp còi mức nhẹ.","Thể trạng dinh dưỡng bình thường theo chuẩn tăng trưởng WHO."],"answer":1,"explanation":"CN/CC < -2 SD phản ánh suy dinh dưỡng cấp tính (gầy còm), trong khi CC/T bình thường cho thấy chưa bị ảnh hưởng mạn tính."},
+  {"id":23,"lessonId":8,"question":"Ngưỡng chu vi vòng cánh tay (MUAC) nào sau đây ở trẻ từ 6 đến 59 tháng tuổi xác định tình trạng suy dinh dưỡng cấp tính mức độ nặng?","options":["MUAC nhỏ hơn 115 mm.","MUAC nhỏ hơn 125 mm.","MUAC nhỏ hơn 135 mm.","MUAC nhỏ hơn 145 mm."],"answer":0,"explanation":"Theo tiêu chuẩn WHO cho trẻ 6–59 tháng tuổi: MUAC < 115 mm là suy dinh dưỡng cấp nặng; 115 đến < 125 mm là mức trung bình."},
+  {"id":24,"lessonId":8,"question":"Khi bắt đầu phục hồi dinh dưỡng quá nhanh bằng năng lượng cao cho một trẻ suy dinh dưỡng nặng, rối loạn điện giải đặc trưng và nguy hiểm nhất của hội chứng nuôi ăn lại là gì?","options":["Tăng natri máu nặng kèm toan chuyển hóa mất bù.","Giảm phospho máu nặng kèm giảm kali và magne máu.","Tăng calci máu nặng kèm rối loạn nhịp chậm xoang.","Giảm clo máu đơn độc kèm kiềm hô hấp thoáng qua."],"answer":1,"explanation":"Hội chứng nuôi ăn lại (refeeding syndrome) đặc trưng bởi hạ phospho máu nặng (cùng hạ kali và magne) khi insulin tăng vọt đẩy điện giải vào nội bào."},
+  {"id":25,"lessonId":9,"question":"Một bé trai 16 tháng tuổi tiêu lỏng 7 lần/ngày, khám thấy trẻ vật vã kích thích, mắt trũng, uống háo hức và nếp véo da mất chậm. Phân độ mất nước theo WHO là mức nào?","options":["Không mất nước (xử trí theo Phác đồ A tại nhà).","Có mất nước (xử trí bù dịch theo Phác đồ B).","Mất nước nặng (xử trí truyền dịch theo Phác đồ C).","Sốc giảm thể tích (cần chống sốc khẩn cấp)."],"answer":1,"explanation":"Trẻ có từ 2 dấu hiệu trở lên trong nhóm kích thích/vật vã, mắt trũng, uống háo hức, nếp véo da mất chậm được phân loại là Có mất nước (Phác đồ B)."},
+  {"id":26,"lessonId":9,"question":"Một bé gái 2 tuổi nặng 12 kg bị tiêu chảy cấp mất nước nặng (li bì, mắt trũng, uống kém, nếp véo da mất rất chậm). Lượng dịch Lactate Ringer cần truyền trong 30 phút đầu theo Phác đồ C là bao nhiêu?","options":["Truyền tĩnh mạch 240 mL trong 30 phút đầu.","Truyền tĩnh mạch 360 mL trong 30 phút đầu.","Truyền tĩnh mạch 480 mL trong 30 phút đầu.","Truyền tĩnh mạch 840 mL trong 30 phút đầu."],"answer":1,"explanation":"Trẻ ≥ 12 tháng theo Phác đồ C truyền 100 mL/kg: 30 mL/kg trong 30 phút đầu (30 × 12 = 360 mL), sau đó 70 mL/kg trong 2,5 giờ tiếp theo."},
+  {"id":27,"lessonId":9,"question":"Liều lượng và thời gian bổ sung kẽm nguyên tố đường uống khuyến cáo cho một trẻ 14 tháng tuổi bị tiêu chảy cấp là bao nhiêu?","options":["10 mg mỗi ngày uống liên tục trong vòng 5 đến 7 ngày.","20 mg mỗi ngày uống liên tục trong vòng 10 đến 14 ngày.","30 mg mỗi ngày uống liên tục trong vòng 14 đến 21 ngày.","10 mg mỗi ngày uống liên tục trong vòng 10 đến 14 ngày."],"answer":1,"explanation":"WHO khuyến cáo bổ sung kẽm 10–14 ngày: trẻ < 6 tháng dùng 10 mg/ngày, trẻ ≥ 6 tháng dùng 20 mg/ngày giúp rút ngắn thời gian bệnh."},
+  {"id":28,"lessonId":10,"question":"Nhóm triệu chứng nào sau đây là dấu hiệu báo động (cờ đỏ) gợi ý táo bón thực thể hơn là táo bón chức năng ở trẻ em?","options":["Trẻ bắt đầu táo bón sau 3 tuổi kèm hành vi nín đi tiêu rõ.","Chậm tiêu phân su trên 48 giờ sau sinh kèm chướng bụng nhiều.","Trẻ thỉnh thoảng són phân lỏng ra quần khi đang mải vui chơi.","Phân cứng đóng khuôn to làm trẻ đau rát khi đi tiêu tại nhà."],"answer":1,"explanation":"Chậm tiêu phân su > 48 giờ sau sinh, bụng chướng, chậm tăng cân gợi ý bệnh thực thể như bệnh Hirschsprung chứ không phải táo bón chức năng."},
+  {"id":29,"lessonId":10,"question":"Thuốc nhuận tràng thẩm thấu nào sau đây được lựa chọn ưu tiên hàng đầu trong cả giai đoạn tháo phân và điều trị duy trì táo bón chức năng ở trẻ em?","options":["Polyethylene glycol (PEG) không chứa chất điện giải.","Dầu khoáng parafin dùng đường uống liên tục nhiều tháng.","Bisacodyl đường uống liều cao dùng hằng ngày kéo dài.","Thuốc thụt tháo chứa phosphate dùng lặp lại mỗi ngày."],"answer":0,"explanation":"Polyethylene glycol (PEG 3350/4000) là lựa chọn đầu tay, an toàn và hiệu quả nhất trong điều trị táo bón chức năng ở trẻ em."},
+  {"id":30,"lessonId":11,"question":"Một bé trai 3 tuổi sốt cao 39°C, đau bụng quặn, mót rặn và đi tiêu nhiều lần phân ít lẫn đàm máu tươi. Tác nhân vi khuẩn thường gặp nhất gây bệnh cảnh này ở nước ta là gì?","options":["Shigella (đặc biệt là Shigella flexneri hoặc sonnei).","Rotavirus nhóm A gây tổn thương nhung mao ruột non.","Vibrio cholerae tiết độc tố gây tăng tiết dịch ruột.","Giardia lamblia ký sinh tại niêm mạc vùng tá tràng."],"answer":0,"explanation":"Hội chứng lỵ (sốt cao, đau quặn bụng, mót rặn, tiêu phân đàm máu) ở trẻ em thường do trực khuẩn Shigella gây ra."},
+  {"id":31,"lessonId":11,"question":"Khi điều trị ngoại trú bệnh lỵ trực trùng ở trẻ em theo hướng dẫn hiện hành, nhóm kháng sinh đường uống nào thường được chọn lựa đầu tay?","options":["Ciprofloxacin uống trong 3 ngày (hoặc azithromycin thay thế).","Vancomycin uống trong 7 ngày phối hợp với metronidazol.","Amoxicillin đơn thuần uống trong 5 ngày không cần tái khám.","Gentamicin uống trong 5 ngày kết hợp thuốc cầm tiêu chảy."],"answer":0,"explanation":"Ciprofloxacin (3 ngày) là lựa chọn hàng đầu theo WHO cho lỵ trực trùng ở trẻ em khi nghi ngờ Shigella; trường hợp kháng hoặc không dung nạp có thể dùng azithromycin hoặc ceftriaxon."},
+  {"id":32,"lessonId":12,"question":"Một đợt tiêu chảy ở trẻ em được chẩn đoán là tiêu chảy kéo dài khi có đặc điểm diễn tiến như thế nào?","options":["Khởi phát cấp tính và kéo dài từ 7 ngày trở lên.","Khởi phát cấp tính và kéo dài từ 14 ngày trở lên.","Khởi phát từ từ và kéo dài từ 21 ngày trở lên.","Khởi phát từ từ và kéo dài trên 30 ngày liên tục."],"answer":1,"explanation":"Theo định nghĩa WHO, tiêu chảy kéo dài là đợt tiêu chảy khởi phát cấp tính nhưng kéo dài liên tục từ 14 ngày trở lên."},
+  {"id":33,"lessonId":12,"question":"Trong chiến lược dinh dưỡng cho trẻ bị tiêu chảy kéo dài có nghi ngờ bất dung nạp lactose thứ phát, điều chỉnh chế độ ăn nào sau đây là hợp lý nhất?","options":["Nhịn ăn hoàn toàn qua đường miệng cho đến khi hết hẳn tiêu lỏng.","Tạm thời giảm lượng lactose hoặc chuyển sang chế độ ăn không lactose.","Tăng gấp đôi lượng sữa bò công thức giàu đường để bù lại năng lượng.","Chỉ cho trẻ uống nước cháo loãng pha đường suốt 4 tuần điều trị."],"answer":1,"explanation":"Tổn thương nhung mao ruột trong tiêu chảy kéo dài làm giảm tạm thời men lactase, do đó có thể dùng sữa giảm hoặc không lactose (vẫn giữ bú mẹ nếu đang bú)."},
+  {"id":34,"lessonId":13,"question":"Một bé trai 5 tuổi đi khám vì thấp bé. Biểu đồ tăng trưởng cho thấy chiều cao theo tuổi giảm trước và sâu hơn so với cân nặng theo tuổi, trong khi cân nặng theo chiều cao bình thường. Hướng nguyên nhân cần nghĩ tới đầu tiên là gì?","options":["Suy dinh dưỡng protein - năng lượng cấp tính do ăn kém.","Bệnh lý nội tiết (như thiếu hormone tăng trưởng hoặc suy giáp).","Tiêu chảy kéo dài do nhiễm ký sinh trùng đường tiêu hóa.","Thiếu máu thiếu sắt mức độ trung bình kéo dài 2 tháng."],"answer":1,"explanation":"Trong bệnh nội tiết, chiều cao giảm trước/mạnh hơn cân nặng (trẻ lùn nhưng mũm mĩm, CN/CC bình thường hoặc cao), ngược với suy dinh dưỡng."},
+  {"id":35,"lessonId":13,"question":"Vai trò sinh lý quan trọng nhất của hormone tuyến giáp (T3, T4) đối với trẻ em trong 2 đến 3 năm đầu đời là gì?","options":["Thúc đẩy quá trình biệt hóa và trưởng thành của hệ thần kinh trung ương.","Kích thích trực tiếp tế bào bêta đảo tụy tăng tiết hormone insulin.","Ức chế quá trình cốt hóa sụn tiếp hợp tại đầu các xương dài chi dưới.","Điều hòa trực tiếp áp lực thẩm thấu dịch ngoại bào tại ống góp thận."],"answer":0,"explanation":"Trong 2–3 năm đầu đời, hormone giáp đóng vai trò tối quan trọng trong sự phát triển và myelin hóa não bộ; thiếu sẽ gây chậm phát triển trí tuệ không hồi phục."},
+  {"id":36,"lessonId":14,"question":"Đặc điểm nào sau đây phù hợp nhất với chẩn đoán bướu giáp đơn thuần (bướu giáp lành tính bình giáp) ở trẻ em tuổi học đường?","options":["Tuyến giáp to lan tỏa mềm, không đau và xét nghiệm FT4, TSH bình thường.","Tuyến giáp to cứng, dính xung quanh kèm khàn tiếng và nổi hạch cổ cứng.","Tuyến giáp to kèm nhịp tim nhanh, run tay, sụt cân và chỉ số TSH bị ức chế.","Tuyến giáp sưng nóng đỏ đau dữ dội kèm sốt cao và bạch cầu máu tăng."],"answer":0,"explanation":"Bướu giáp đơn là tình trạng tuyến giáp to lan tỏa, mềm, không có biểu hiện viêm hay ác tính và chức năng tuyến giáp (TSH, FT4) bình thường."},
+  {"id":37,"lessonId":14,"question":"Nguyên nhân phổ biến nhất gây bướu giáp đơn địa phương ở trẻ em vùng núi cao trước khi triển khai chương trình muối iốt toàn dân là gì?","options":["Thiếu hụt iod kéo dài trong khẩu phần ăn uống hằng ngày.","Nhiễm siêu vi vùng hầu họng gây viêm tuyến giáp bán cấp.","Rối loạn tự miễn do kháng thể kích thích thụ thể TSH máu.","Đột biến gen trội gây tăng sinh tế bào biểu mô nang giáp."],"answer":0,"explanation":"Thiếu hụt iod trong chế độ ăn là nguyên nhân hàng đầu gây bướu giáp đơn địa phương ở trẻ em."},
+  {"id":38,"lessonId":15,"question":"Trong chương trình sàng lọc sơ sinh suy giáp bẩm sinh bằng mẫu máu gót chân, thời điểm lý tưởng nhất để lấy mẫu xét nghiệm TSH là khi nào?","options":["Ngay trong vòng 2 giờ đầu sau khi trẻ mới chào đời.","Khi trẻ được khoảng 48 đến 72 giờ tuổi sau sinh.","Khi trẻ được tròn 14 ngày tuổi ở lần tái khám đầu.","Khi trẻ tròn 1 tháng tuổi kèm lịch tiêm phòng lao."],"answer":1,"explanation":"Cần lấy máu gót chân sau 48–72 giờ tuổi để tránh đỉnh tăng sinh lý TSH thoáng qua ngay sau sinh gây dương tính giả."},
+  {"id":39,"lessonId":15,"question":"Kết quả xét nghiệm máu khẳng định chẩn đoán suy giáp bẩm sinh tiên phát tại tuyến giáp là bộ chỉ số nào sau đây?","options":["TSH tăng cao và FT4 giảm thấp.","TSH giảm thấp và FT4 tăng cao.","TSH bình thường và FT4 tăng nhẹ.","TSH giảm thấp và FT4 giảm thấp."],"answer":0,"explanation":"Suy giáp tiên phát (tại tuyến giáp) có FT4 thấp làm mất ức chế ngược lên tuyến yên khiến TSH tăng cao rõ rệt."},
+  {"id":40,"lessonId":15,"question":"Thuốc điều trị thay thế đặc hiệu được chỉ định càng sớm càng tốt cho trẻ được chẩn đoán xác định suy giáp bẩm sinh là gì?","options":["Levothyroxine (L-thyroxine) đường uống mỗi ngày một lần.","Methimazole (Thiamazole) đường uống chia làm hai lần.","Propranolol đường uống nhằm kiểm soát nhịp tim của trẻ.","Hydrocortisone đường uống chia đều ba lần trong ngày."],"answer":0,"explanation":"Levothyroxine uống sớm (tốt nhất trong 2 tuần đầu sau sinh) giúp trẻ phát triển trí tuệ và thể chất gần như bình thường."},
+  {"id":41,"lessonId":16,"question":"Một bé gái sơ sinh nhập viện lúc 10 ngày tuổi vì bú kém, nôn vọt, mất nước nặng kèm cơ quan sinh dục ngoài lưỡng giới. Rối loạn điện giải đặc trưng nào gợi ý thể mất muối của tăng sản tuyến thượng thận bẩm sinh?","options":["Hạ natri máu, tăng kali máu và toan chuyển hóa.","Tăng natri máu, hạ kali máu và kiềm chuyển hóa.","Hạ calci máu, hạ phospho máu và kiềm hô hấp.","Tăng natri máu, tăng calci máu và toan hô hấp."],"answer":0,"explanation":"Thiếu 21-hydroxylase thể mất muối gây thiếu aldosterone, dẫn đến mất natri, giữ kali (tăng kali máu nguy hiểm) và toan chuyển hóa."},
+  {"id":42,"lessonId":16,"question":"Xét nghiệm sinh hóa đặc hiệu nhất dùng để sàng lọc và hỗ trợ chẩn đoán thiếu men 21-hydroxylase gây tăng sản tuyến thượng thận bẩm sinh là chỉ số nào?","options":["Định lượng nồng độ 17-hydroxyprogesterone (17-OHP) tăng cao.","Định lượng nồng độ insulin lúc đói giảm rất thấp trong máu.","Định lượng nồng độ calcitonin máu tăng cao trên ngưỡng chuẩn.","Định lượng nồng độ parathyroid hormone giảm thấp bất thường."],"answer":0,"explanation":"Thiếu men 21-hydroxylase làm ứ đọng chất tiền thân 17-OHP trong máu, là xét nghiệm vàng để sàng lọc và chẩn đoán."},
+  {"id":43,"lessonId":17,"question":"Giai đoạn nguy hiểm của bệnh sốt xuất huyết Dengue (dễ xảy ra thoát huyết tương, sốc và xuất huyết nặng) thường rơi vào khoảng ngày thứ mấy của bệnh?","options":["Thường từ ngày thứ 1 đến ngày thứ 2 của bệnh.","Thường từ ngày thứ 3 đến ngày thứ 7 của bệnh.","Thường từ ngày thứ 8 đến ngày thứ 10 của bệnh.","Thường từ ngày thứ 11 đến ngày thứ 14 của bệnh."],"answer":1,"explanation":"Giai đoạn nguy hiểm thường xảy ra vào ngày 3–7 của bệnh (thường trùng lúc trẻ giảm sốt), dễ gây cô đặc máu và sốc Dengue."},
+  {"id":44,"lessonId":17,"question":"Một bé trai 9 tuổi sốt cao ngày thứ 4, xét nghiệm NS1 dương tính. Dấu hiệu lâm sàng nào sau đây được xếp vào nhóm dấu hiệu cảnh báo cần nhập viện theo dõi sát ngay?","options":["Đau đầu nhẹ thoáng qua và còn uống được nhiều nước lọc.","Đau bụng vùng gan, nôn ói nhiều và li bì hoặc vật vã.","Ngứa nhẹ lòng bàn tay kèm nổi ban hồi phục dạng đảo trắng.","Ho khan nhẹ vài tiếng và không có biểu hiện đau tức ngực."],"answer":1,"explanation":"Dấu hiệu cảnh báo sốt xuất huyết Dengue gồm: vật vã/li bì, đau bụng nhiều/đau vùng gan, nôn nhiều, xuất huyết niêm mạc, gan to > 2 cm, Hct tăng kèm tiểu cầu giảm nhanh."},
+  {"id":45,"lessonId":17,"question":"Dung dịch nào sau đây được khuyến cáo chọn lựa đầu tay để bù dịch chống sốc ban đầu ở một trẻ bị sốc sốt xuất huyết Dengue chưa có biến chứng nặng?","options":["Dung dịch điện giải đẳng trương Lactate Ringer hoặc NaCl 0,9%.","Dung dịch đường glucose ưu trương 10% truyền tĩnh mạch nhanh.","Khối tiểu cầu đậm đặc truyền cấp cứu trước khi bù dịch tinh thể.","Albumin 20% truyền bolus ngay ở liều đầu tiên của phác đồ."],"answer":0,"explanation":"Phác đồ Bộ Y tế quy định chống sốc ban đầu trong sốc sốt xuất huyết Dengue bằng dung dịch tinh thể đẳng trương (Lactate Ringer hoặc NaCl 0,9%)."},
+  {"id":46,"lessonId":18,"question":"Theo lịch tiêm chủng mở rộng quốc gia tại Việt Nam, trẻ sơ sinh khỏe mạnh đủ điều kiện nên được tiêm hai loại vắc xin nào ngay sau sinh?","options":["Vắc xin sởi đơn và vắc xin viêm não Nhật Bản B.","Vắc xin viêm gan B liều sơ sinh và vắc xin lao (BCG).","Vắc xin bại liệt uống và vắc xin bạch hầu - ho gà - uốn ván.","Vắc xin thủy đậu và vắc xin phế cầu liên hợp đầu tiên."],"answer":1,"explanation":"Vắc xin viêm gan B tiêm trong vòng 24 giờ đầu sau sinh và vắc xin lao (BCG) tiêm càng sớm càng tốt trong tháng đầu."},
+  {"id":47,"lessonId":18,"question":"Một bé trai 13 tháng tuổi đến trạm y tế để tiêm phòng. Trước đó bé có tiền sử dị ứng nhẹ với trứng gà và hiện tại nhiệt độ cặp nách là 37,2°C, không ho sốt. Quyết định nào là đúng nhất?","options":["Tạm hoãn tiêm chủng vì nhiệt độ 37,2°C đang là sốt cao.","Hoãn toàn bộ mọi loại vắc xin vĩnh viễn do có dị ứng trứng.","Tiếp tục tiêm chủng theo lịch bình thường mà không cần hoãn.","Chỉ cho phép tiêm tại bệnh viện tuyến cuối sau 6 tháng nữa."],"answer":2,"explanation":"Nhiệt độ < 37,5°C và trẻ khỏe mạnh không phải chống chỉ định tạm hoãn tiêm chủng."},
+  {"id":48,"lessonId":18,"question":"Thuốc được ưu tiên sử dụng ngay lập tức và đóng vai trò sống còn hàng đầu trong xử trí sốc phản vệ sau tiêm chủng ở trẻ em là thuốc nào?","options":["Adrenaline tiêm bắp ngay vào mặt trước ngoài đùi.","Hydrocortisone tiêm tĩnh mạch chậm theo cân nặng.","Chlorpheniramine uống kết hợp truyền nước muối.","Paracetamol đặt hậu môn để hạ sốt và giảm đau."],"answer":0,"explanation":"Adrenaline tiêm bắp là thuốc đầu tay và quan trọng nhất để cấp cứu phản vệ độ II trở lên."},
+  {"id":49,"lessonId":19,"question":"Trong quy trình đánh giá IMCI cho trẻ từ 2 tháng đến 5 tuổi, bộ bốn dấu hiệu nguy hiểm toàn thân nào bắt buộc phải kiểm tra đầu tiên?","options":["Ho kéo dài, sổ mũi trong, nổi ban đỏ và tiêu phân lỏng.","Không uống/bú được, nôn mọi thứ, co giật và li bì/khó đánh thức.","Sốt cao 38,5°C, quấy khóc nhẹ, biếng ăn và đau bụng âm ỉ.","Còi xương, thiếu máu nhẹ, chảy mủ tai và ngứa da toàn thân."],"answer":1,"explanation":"4 dấu hiệu nguy hiểm toàn thân trong IMCI gồm: không uống/bú được, nôn mọi thứ, có co giật trong đợt bệnh này, li bì hoặc khó đánh thức."},
+  {"id":50,"lessonId":19,"question":"Theo phân loại IMCI, ngưỡng nhịp thở nào sau đây được xác định là thở nhanh ở một trẻ 14 tháng tuổi đến khám vì ho và sốt?","options":["Nhịp thở từ 60 lần/phút trở lên.","Nhịp thở từ 50 lần/phút trở lên.","Nhịp thở từ 40 lần/phút trở lên.","Nhịp thở từ 30 lần/phút trở lên."],"answer":2,"explanation":"Ngưỡng thở nhanh IMCI: < 2 tháng là ≥ 60 lần/phút; 2–12 tháng là ≥ 50 lần/phút; 12 tháng đến 5 tuổi là ≥ 40 lần/phút."},
+  {"id":51,"lessonId":19,"question":"Một bé trai 10 tháng tuổi có ho, thở nhanh 56 lần/phút, KHÔNG có rút lõm lồng ngực và KHÔNG có dấu hiệu nguy hiểm toàn thân. Theo IMCI, trẻ được phân loại và xếp nhóm màu nào?","options":["Viêm phổi nặng hoặc bệnh rất nặng (màu hồng).","Viêm phổi điều trị kháng sinh ngoại trú (màu vàng).","Ho hoặc cảm lạnh không cần kháng sinh (màu xanh).","Khò khè cấp tính cần nhập hồi sức ngay (màu hồng)."],"answer":1,"explanation":"Theo hướng dẫn IMCI cập nhật, trẻ có ho kèm thở nhanh đơn thuần (không có dấu nguy hiểm, không rút lõm ngực) phân loại là Viêm phổi (màu vàng)."},
+  {"id":52,"lessonId":20,"question":"Tam giác đánh giá nhi khoa (PAT) giúp bác sĩ nhận diện nhanh mức độ nặng của bệnh nhi ngay khi vừa nhìn thấy trẻ dựa trên 3 cạnh nào?","options":["Nhịp tim, huyết áp tâm thu và nhiệt độ đo tại trán.","Toàn trạng/diện mạo, công hô hấp và tuần hoàn da.","Cân nặng, chiều dài cơ thể và chỉ số vòng đầu.","Số lượng bạch cầu, chỉ số CRP và nồng độ glucose máu."],"answer":1,"explanation":"PAT gồm 3 cạnh đánh giá nhanh bằng mắt và tai: Appearance (diện mạo), Work of breathing (công hô hấp), và Circulation to skin (tuần hoàn da)."},
+  {"id":53,"lessonId":20,"question":"Trong hồi sinh tim phổi cơ bản ở trẻ nhỏ (ngoài tuổi sơ sinh) khi có 2 nhân viên y tế cùng tham gia cấp cứu, tỷ lệ ép tim và thổi ngạt chuẩn là bao nhiêu?","options":["30 lần ép tim xen kẽ với 2 lần thổi ngạt.","15 lần ép tim xen kẽ với 2 lần thổi ngạt.","5 lần ép tim xen kẽ với 1 lần thổi ngạt.","10 lần ép tim xen kẽ với 1 lần thổi ngạt."],"answer":1,"explanation":"Theo hướng dẫn cấp cứu nhi khoa (PALS/AHA), nếu 1 người cấp cứu dùng tỷ lệ 30:2; nếu 2 nhân viên y tế cùng làm ở trẻ nhỏ dùng tỷ lệ 15:2."},
+  {"id":54,"lessonId":20,"question":"Một bé trai 3 tuổi vào cấp cứu vì ngưng thở, tím tái, mạch cánh tay không bắt được. Thứ tự ưu tiên tiếp cận ban đầu đúng nhất là gì?","options":["Chụp phim X-quang ngực tại giường rồi mới gọi đội hỗ trợ.","Gọi hỗ trợ khẩn cấp và tiến hành ngay ép tim - thông khí.","Lấy máu xét nghiệm khí máu động mạch và điện giải đồ trước.","Hỏi kỹ bệnh sử tiền căn dị ứng từ mẹ trong vòng 5 phút đầu."],"answer":1,"explanation":"Trước trẻ ngưng tim ngưng thở, hành động tối thượng là kích hoạt hệ thống cấp cứu và bắt đầu CPR ngay lập tức."},
+  {"id":55,"lessonId":21,"question":"Một trẻ sơ sinh 1 ngày tuổi có tuổi thai là 37 tuần 4 ngày và cân nặng lúc sinh là 2.900 g. Cách phân loại nào sau đây là chính xác nhất đối với trẻ?","options":["Trẻ sơ sinh non tháng và nhẹ cân so với tuổi thai.","Trẻ sơ sinh đủ tháng và cân nặng bình thường lúc sinh.","Trẻ sơ sinh già tháng và nhẹ cân so với tuổi thai.","Trẻ sơ sinh non tháng và cân nặng rất nhẹ lúc sinh."],"answer":1,"explanation":"Trẻ đủ tháng có tuổi thai từ 37 tuần 0 ngày đến 41 tuần 6 ngày; cân nặng bình thường khi ≥ 2.500 g."},
+  {"id":56,"lessonId":21,"question":"Hiện tượng sụt cân sinh lý ở một trẻ sơ sinh đủ tháng khỏe mạnh trong tuần lễ đầu sau sinh thường có đặc điểm nào sau đây?","options":["Sụt dưới 10% cân nặng sinh và phục hồi lại lúc 10–14 ngày tuổi.","Sụt trên 20% cân nặng sinh và kéo dài đến tròn 6 tuần tuổi.","Sụt khoảng 15% cân nặng sinh kèm dấu hiệu mất nước và sốt cao.","Không hề sụt cân trong tuần đầu nếu trẻ được bú sữa mẹ sớm."],"answer":0,"explanation":"Sụt cân sinh lý ở trẻ đủ tháng thường ≤ 10% cân nặng lúc sinh và trẻ lấy lại cân nặng sinh trong khoảng 10–14 ngày."},
+  {"id":57,"lessonId":22,"question":"Biến chứng hô hấp đặc trưng thường gặp nhất ở trẻ sơ sinh non tháng dưới 32 tuần do phổi thiếu hụt chất diện hoạt surfactant là bệnh lý nào?","options":["Hội chứng hít phân su mức độ nặng sau sinh.","Bệnh màng trong (hội chứng suy hô hấp sơ sinh).","Viêm tiểu phế quản cấp do virus hợp bào hô hấp.","Tràn khí màng phổi tự phát nguyên phát đơn độc."],"answer":1,"explanation":"Trẻ non tháng thiếu surfactant gây xẹp phế nang lan tỏa sau sinh, dẫn đến bệnh màng trong (RDS)."},
+  {"id":58,"lessonId":22,"question":"Vì sao trẻ sơ sinh non tháng rất dễ bị hạ thân nhiệt nhanh chóng ngay cả ở nhiệt độ phòng bình thường?","options":["Lớp mỡ dưới da mỏng, ít mỡ nâu và diện tích da trên cân nặng lớn.","Trẻ non tháng có tỷ lệ mỡ nâu dày đặc nhưng trung tâm điều nhiệt ức chế.","Mạch máu da luôn co lại tối đa gây giữ nhiệt quá mức ở vùng trung tâm.","Tốc độ chuyển hóa cơ bản ở trẻ non tháng cao gấp 3 lần trẻ lớn."],"answer":0,"explanation":"Trẻ non tháng dễ mất nhiệt do diện tích da/cân nặng lớn, ít mỡ dưới da, dự trữ mỡ nâu kém và chưa hoàn thiện điều nhiệt."},
+  {"id":59,"lessonId":23,"question":"Mục đích chính của việc tiêm phòng một liều vitamin K1 (1 mg tiêm bắp) ngay sau sinh cho tất cả trẻ sơ sinh đủ tháng là gì?","options":["Dự phòng tình trạng hạ đường huyết nặng trong 24 giờ đầu.","Dự phòng bệnh xuất huyết sơ sinh do thiếu yếu tố đông máu phụ thuộc vitamin K.","Ngăn ngừa hiện tượng vàng da tăng bilirubin gián tiếp kéo dài.","Tăng cường hấp thu calci ở ruột non để phòng bệnh còi xương sớm."],"answer":1,"explanation":"Trẻ sơ sinh có dự trữ vitamin K thấp và hệ vi khuẩn đường ruột chưa phát triển, do đó tiêm vitamin K1 giúp phòng xuất huyết sơ sinh (VKDB)."},
+  {"id":60,"lessonId":23,"question":"Trong gói chăm sóc thiết yếu bà mẹ và trẻ sơ sinh ngay sau đẻ (EENC), biện pháp nào nên được duy trì liên tục ít nhất 90 phút đầu sau sinh?","options":["Cách ly trẻ sang phòng riêng và tắm ngay bằng nước ấm xà phòng.","Cho trẻ tiếp xúc da kề da trực tiếp trên ngực mẹ và bú sớm.","Cho trẻ uống 30 mL nước đường ấm để phòng tránh hạ đường huyết.","Quấn chặt tay chân trẻ bằng nhiều lớp khăn khô để tránh giật mình."],"answer":1,"explanation":"Tiếp xúc da kề da liên tục ít nhất 90 phút sau sinh giúp ổn định thân nhiệt, nhịp tim, đường huyết và khởi phát bú mẹ sớm."},
+  {"id":61,"lessonId":24,"question":"Nhóm vi khuẩn thường gặp nhất gây nhiễm trùng sơ sinh sớm (khởi phát trong vòng 72 giờ đầu sau sinh) lây truyền từ đường sinh dục mẹ là gì?","options":["Streptococcus nhóm B (GBS) và Escherichia coli.","Staphylococcus aureus kháng methicillin (MRSA).","Pseudomonas aeruginosa và Klebsiella pneumoniae.","Mycoplasma pneumoniae và virus cúm mùa A."],"answer":0,"explanation":"Nhiễm trùng sơ sinh sớm (< 72 giờ) chủ yếu do lây truyền dọc từ mẹ, hàng đầu là GBS và E. coli."},
+  {"id":62,"lessonId":24,"question":"Biểu hiện lâm sàng nào sau đây thường gặp và mang tính gợi ý cao nhất của nhiễm trùng huyết ở trẻ sơ sinh?","options":["Sốt cao 40°C đơn độc nhưng trẻ vẫn bú khỏe và khóc to rõ tiếng.","Triệu chứng không điển hình như bỏ bú, li bì, hạ thân nhiệt hoặc cơn ngưng thở.","Đau bụng khu trú rõ rệt ở vùng hố chậu phải kèm phản ứng thành bụng.","Ho khạc đờm đặc màu xanh kèm đau tức ngực khi trẻ hít sâu."],"answer":1,"explanation":"Nhiễm trùng sơ sinh thường có triệu chứng mơ hồ: bú kém/bỏ bú, li bì hoặc kích thích, rối loạn thân nhiệt (thường hạ thân nhiệt), thở nhanh hoặc ngưng thở."},
+  {"id":63,"lessonId":24,"question":"Phác đồ kháng sinh kinh nghiệm đầu tay đường tĩnh mạch thường dùng cho trẻ nghi ngờ nhiễm trùng sơ sinh sớm là phối hợp nào?","options":["Ampicillin phối hợp với Gentamicin tĩnh mạch.","Ciprofloxacin phối hợp với Clindamycin tĩnh mạch.","Vancomycin đơn độc truyền tĩnh mạch chậm.","Azithromycin uống phối hợp với Amoxicillin uống."],"answer":0,"explanation":"Ampicillin + Gentamicin là phác đồ kinh nghiệm đầu tay kinh điển bao phủ tốt GBS, E. coli và Listeria monocytogenes."},
+  {"id":64,"lessonId":25,"question":"Trong tuần hoàn bào thai trước khi trẻ chào đời, đường nối tắt nào đưa máu giàu oxy từ tĩnh mạch rốn đi tắt qua gan để đổ vào tĩnh mạch chủ dưới?","options":["Ống động mạch (ductus arteriosus).","Ống tĩnh mạch (ductus venosus).","Lỗ bầu dục (foramen ovale).","Động mạch rốn phải và trái."],"answer":1,"explanation":"Ống tĩnh mạch (ductus venosus) dẫn phần lớn máu giàu oxy từ tĩnh mạch rốn đi tắt qua gan vào tĩnh mạch chủ dưới."},
+  {"id":65,"lessonId":25,"question":"Ở trẻ nhũ nhi khỏe mạnh, nhịp tim nghỉ trung bình và độ dày thành tâm thất có đặc điểm sinh lý nào so với người trưởng thành?","options":["Nhịp tim chậm hơn người lớn và thất trái dày vượt trội từ lúc mới sinh.","Nhịp tim nhanh hơn người lớn và hai thất dày gần bằng nhau lúc mới sinh.","Nhịp tim tương đương người lớn và thất phải luôn dày gấp 3 lần thất trái.","Nhịp tim chậm hơn người lớn và hai thất mỏng đều suốt giai đoạn dậy thì."],"answer":1,"explanation":"Trẻ nhỏ có nhịp tim sinh lý nhanh hơn người lớn (giảm dần theo tuổi); lúc mới sinh thành hai thất dày gần bằng nhau rồi thất trái mới ưu thế dần."},
+  {"id":66,"lessonId":26,"question":"Bốn dị tật giải phẫu kinh điển cấu thành bệnh tim bẩm sinh tím thường gặp nhất ở trẻ lớn là tứ chứng Fallot gồm những tổn thương nào?","options":["Thông liên thất, hẹp đường thoát thất phải, động mạch chủ cưỡi ngựa và phì đại thất phải.","Thông liên nhĩ, hẹp van động mạch chủ, hở van hai lá và giãn rộng nhĩ trái.","Còn ống động mạch, thông liên thất, chuyển vị đại động mạch và teo van ba lá.","Hẹp eo động mạch chủ, thông liên nhĩ, hẹp van ba lá và thiểu sản thất trái."],"answer":0,"explanation":"Tứ chứng Fallot gồm 4 đặc điểm: thông liên thất, hẹp đường thoát thất phải (hẹp phổi), động mạch chủ cưỡi ngựa lên vách liên thất và dày thất phải."},
+  {"id":67,"lessonId":26,"question":"Một bé trai 14 tháng tuổi mắc tứ chứng Fallot đang lên cơn tím cấp tính (khóc thét, tím đậm, thở nhanh sâu). Tư thế sơ cứu đơn giản và hiệu quả nhất ngay tại chỗ là gì?","options":["Đặt trẻ nằm đầu cao và duỗi thẳng hoàn toàn hai chân xuống giường.","Bế trẻ gập gối sát ngực (tư thế gối - ngực) giúp tăng kháng lực hệ thống.","Đặt trẻ nằm sấp nghiêng mặt sang trái và vỗ rung vùng lưng hai bên.","Cho trẻ đứng thẳng và chạy nhẹ tại chỗ nhằm kích thích nhịp tim."],"answer":1,"explanation":"Tư thế gối - ngực (hoặc trẻ tự ngồi xổm) làm tăng kháng lực mạch máu hệ thống, giảm luồng thông phải - trái và tăng máu lên phổi."},
+  {"id":68,"lessonId":26,"question":"Ở một trẻ sơ sinh tím nặng do bệnh tim bẩm sinh phụ thuộc ống động mạch (như chuyển vị đại động mạch có vách liên thất nguyên vẹn), thuốc cấp cứu cần truyền ngay để duy trì mở ống động mạch là gì?","options":["Prostaglandin E1 (PGE1) truyền tĩnh mạch liên tục.","Indomethacin đường tĩnh mạch để co mạch phổi.","Ibuprofen đường uống dùng liên tiếp trong 3 ngày.","Furosemide tiêm tĩnh mạch liều cao mỗi 6 giờ."],"answer":0,"explanation":"Prostaglandin E1 (PGE1) giúp giữ ống động mạch mở để cứu sống trẻ tím nặng phụ thuộc ống động mạch trước khi can thiệp phẫu thuật."},
+  {"id":69,"lessonId":27,"question":"Tiêu chuẩn thời gian sốt bắt buộc để chẩn đoán bệnh Kawasaki điển hình ở trẻ em là bao lâu kết hợp ít nhất 4 trong 5 tiêu chuẩn lâm sàng?","options":["Sốt cao liên tục từ 2 ngày trở lên.","Sốt cao liên tục từ 3 ngày trở lên.","Sốt cao liên tục từ 5 ngày trở lên.","Sốt cao liên tục từ 10 ngày trở lên."],"answer":2,"explanation":"Chẩn đoán Kawasaki điển hình đòi hỏi sốt ≥ 5 ngày kèm ít nhất 4/5 tiêu chuẩn: kết mạc đỏ không tiết ghèn, biến đổi môi miệng, ban da, hạch cổ ≥ 1,5 cm, biến đổi đầu chi."},
+  {"id":70,"lessonId":27,"question":"Biến chứng tim mạch nghiêm trọng và đáng sợ nhất quyết định tiên lượng lâu dài của bệnh Kawasaki nếu không được điều trị kịp thời là gì?","options":["Giãn và phình động mạch vành có thể dẫn đến huyết khối.","Viêm màng ngoài tim co thắt mạn tính gây chèn ép tim.","Hẹp khít van động mạch phổi bẩm sinh kèm dày thất phải.","Rối loạn nhịp chậm xoang thoáng qua không cần điều trị."],"answer":0,"explanation":"Kawasaki là bệnh viêm mạch máu cỡ vừa, biến chứng nguy hiểm nhất là giãn/phình động mạch vành gây thiếu máu cơ tim và nhồi máu cơ tim."},
+  {"id":71,"lessonId":27,"question":"Phác đồ điều trị chuẩn đầu tay được khuyến cáo sử dụng sớm trong vòng 10 ngày đầu của bệnh Kawasaki nhằm giảm tối đa nguy cơ tổn thương mạch vành là gì?","options":["IVIG (immunoglobulin tĩnh mạch 2 g/kg) phối hợp Aspirin.","Kháng sinh ceftriaxon tĩnh mạch phối hợp paracetamol uống.","Methylprednisolone uống liều thấp đơn độc trong 14 ngày.","Furosemide tiêm tĩnh mạch phối hợp thuốc giãn mạch ngoại vi."],"answer":0,"explanation":"Truyền IVIG liều cao (2 g/kg trong 10–12 giờ) kết hợp Aspirin trong 10 ngày đầu làm giảm tỷ lệ phình động mạch vành từ ~25% xuống < 5%."},
+  {"id":72,"lessonId":28,"question":"Trong thời kỳ bào thai từ tháng thứ 3 đến tháng thứ 6 của thai kỳ, cơ quan nào đóng vai trò chính yếu nhất trong việc tạo máu?","options":["Túi noãn hoàng ngoài phôi.","Gan và một phần lách.","Tủy xương tại các xương dẹt.","Hệ thống hạch bạch huyết ngoại vi."],"answer":1,"explanation":"Quá trình tạo máu phôi thai chuyển từ túi noãn hoàng (tháng 1–2) sang gan và lách (tháng 3–6), rồi sang tủy xương là chủ yếu sau sinh."},
+  {"id":73,"lessonId":28,"question":"Tế bào máu nào có số lượng và hình thái tương đối ổn định từ giai đoạn bào thai cho đến khi trẻ trưởng thành?","options":["Hồng cầu có nhân và hồng cầu lưới.","Bạch cầu đa nhân trung tính.","Bạch cầu lympho ngoại vi.","Tiểu cầu trong máu ngoại vi."],"answer":3,"explanation":"Tiểu cầu duy trì số lượng ổn định khoảng 150.000–450.000/mm³ và hình dạng ít thay đổi từ trước sinh đến người lớn."},
+  {"id":74,"lessonId":29,"question":"Hình thái hồng cầu điển hình trên công thức máu ở một trẻ 18 tháng tuổi bị thiếu máu thiếu sắt là gì?","options":["Thiếu máu hồng cầu nhỏ, nhược sắc (MCV giảm, MCH giảm).","Thiếu máu hồng cầu to, ưu sắc (MCV tăng, MCH tăng).","Thiếu máu hồng cầu đẳng sắc, đẳng bào (MCV bình thường).","Hồng cầu hình liềm kèm tăng cao số lượng hồng cầu lưới."],"answer":0,"explanation":"Thiếu sắt làm giảm tổng hợp hemoglobin, đặc trưng bởi thiếu máu hồng cầu nhỏ nhược sắc kèm RDW tăng cao."},
+  {"id":75,"lessonId":29,"question":"Chỉ số xét nghiệm sinh hóa nào có giá trị đặc hiệu và nhạy nhất để phản ánh tình trạng cạn kiệt dự trữ sắt của cơ thể (khi trẻ không bị viêm nhiễm cấp)?","options":["Nồng độ ferritin huyết thanh giảm thấp.","Số lượng tiểu cầu máu tăng nhẹ thoáng qua.","Nồng độ bilirubin toàn phần máu tăng nhẹ.","Thời gian đông máu toàn bộ kéo dài nhẹ."],"answer":0,"explanation":"Ferritin là protein dự trữ sắt, do đó ferritin giảm là dấu hiệu sớm và đặc hiệu nhất của thiếu sắt (lưu ý ferritin có thể tăng giả khi viêm)."},
+  {"id":76,"lessonId":29,"question":"Sau khi hemoglobin đã trở về mức bình thường bằng điều trị sắt nguyên tố đường uống, cần tiếp tục duy trì bổ sung sắt thêm bao lâu để làm đầy kho dự trữ?","options":["Ngưng thuốc ngay lập tức khi hemoglobin vừa chạm mức bình thường.","Tiếp tục duy trì thêm khoảng 2 đến 3 tháng sau khi hết thiếu máu.","Giảm một nửa liều và duy trì uống kéo dài suốt 2 năm liên tục.","Chuyển ngay sang truyền sắt tĩnh mạch thêm 2 liều bổ sung cuối."],"answer":1,"explanation":"Cần tiếp tục uống sắt thêm khoảng 2–3 tháng sau khi Hb bình thường để bù đầy dự trữ ferritin trong cơ thể."},
+  {"id":77,"lessonId":30,"question":"Một bé trai 2 tuổi có thiếu máu mạn hồng cầu nhỏ nhược sắc, lách to, nhưng chỉ số ferritin huyết thanh tăng rất cao. Kết quả điện di hemoglobin nào gợi ý điển hình bệnh beta-thalassemia thể nặng?","options":["HbA giảm rất thấp hoặc mất, HbF tăng rất cao.","HbA chiếm trên 96%, HbF giảm dưới 1% bình thường.","HbS chiếm ưu thế tuyệt đối, không xuất hiện HbF.","HbH giảm hoàn toàn và HbA2 giảm dưới 1,5%."],"answer":0,"explanation":"Trong beta-thalassemia thể nặng, không tổng hợp được chuỗi beta nên HbA gần như mất, thay vào đó HbF (α2γ2) tăng rất cao."},
+  {"id":78,"lessonId":30,"question":"Biến chứng nguy hiểm nhất đe dọa tính mạng do truyền máu định kỳ kéo dài ở bệnh nhi thalassemia thể phụ thuộc truyền máu nếu không được thải sắt tốt là gì?","options":["Ứ sắt tại tim và gan gây suy tim, xơ gan và bệnh nội tiết.","Thiếu hụt vitamin B12 gây thoái hóa cột bên teo cơ sớm.","Tăng tiểu cầu nguyên phát gây tắc mạch chi dưới tái diễn.","Hội chứng thận hư kháng thuốc corticoid kéo dài nhiều năm."],"answer":0,"explanation":"Mỗi đơn vị hồng cầu lắng chứa khoảng 200–250 mg sắt; truyền máu lặp lại làm ứ sắt nặng tại tim (suy tim), gan (xơ gan) và tuyến nội tiết."},
+  {"id":79,"lessonId":30,"question":"Chỉ định theo dõi và bắt đầu điều trị thải sắt thường được cân nhắc ở bệnh nhi thalassemia phụ thuộc truyền máu khi nào?","options":["Khi ferritin huyết thanh trên 1.000 ng/mL hoặc sau 10–20 lần truyền máu.","Ngay khi trẻ mới được truyền duy nhất 1 lần hồng cầu lắng đầu tiên.","Chỉ khi trẻ xuất hiện triệu chứng xơ gan cổ trướng giai đoạn cuối.","Khi ferritin huyết thanh dưới 50 ng/mL kèm lách to quá rốn."],"answer":0,"explanation":"Theo hướng dẫn quốc tế và Bộ Y tế, thải sắt được chỉ định khi ferritin > 1.000 ng/mL (hoặc đã truyền khoảng 10–20 lần hồng cầu lắng)."},
+  {"id":80,"lessonId":31,"question":"Một bé trai 5 tuổi đột ngột xuất hiện chấm, nốt xuất huyết dưới da đa hình thái, đa lứa tuổi sau đợt cảm siêu vi 2 tuần; khám không sốt, không gan lách hạch to, tiểu cầu 18 G/L. Chẩn đoán phù hợp nhất là gì?","options":["Xuất huyết giảm tiểu cầu miễn dịch nguyên phát (ITP).","Bệnh bạch cầu cấp dòng lympho thể có thâm nhiễm tủy.","Bệnh Hemophilia A mức độ nặng do thiếu yếu tố VIII.","Hội chứng suy tủy xương toàn bộ mắc phải sau nhiễm độc."],"answer":0,"explanation":"ITP điển hình sau nhiễm siêu vi, trẻ khỏe mạnh, không gan lách hạch to, giảm tiểu cầu đơn độc trong khi hồng cầu và bạch cầu bình thường."},
+  {"id":81,"lessonId":31,"question":"Đặc điểm lâm sàng kinh điển giúp phân biệt xuất huyết do rối loạn yếu tố đông máu huyết tương (như Hemophilia) với xuất huyết do giảm tiểu cầu là gì?","options":["Thường xuất huyết sâu như tụ máu cơ, chảy máu trong khớp.","Thường là các chấm xuất huyết nhỏ li ti rải rác ngoài da.","Thường kèm theo sốt cao, gan lách to và nổi hạch toàn thân.","Thường tự khỏi sau 2 ngày mà không bao giờ để lại di chứng."],"answer":0,"explanation":"Rối loạn đông máu huyết tương (Hemophilia) gây xuất huyết sâu (khớp, cơ, ổ bụng); giảm tiểu cầu gây xuất huyết nông (da, niêm mạc)."},
+  {"id":82,"lessonId":31,"question":"Bốn cơ quan đích thường bị tổn thương nhất trong tam/tứ chứng kinh điển của ban xuất huyết Henoch-Schönlein (viêm mạch IgA) ở trẻ em là gì?","options":["Da (tử ban đối xứng chi dưới), khớp, tiêu hóa và thận.","Phổi, tim mạch, thần kinh trung ương và tuyến thượng thận.","Gan, lách, đường mật ngoài gan và tuyến tụy ngoại tiết.","Xương dài, tủy xương, hạch ngoại vi và tuyến giáp trạng."],"answer":0,"explanation":"Ban xuất huyết Henoch-Schönlein đặc trưng bởi ban da nổi gồ không mất khi ấn ở mông/chi dưới, đau khớp, đau bụng tiêu hóa và tổn thương thận."},
+  {"id":83,"lessonId":32,"question":"Tổn thương da sinh lý phổ biến trên nền trẻ sơ sinh đủ tháng có dạng ban đỏ hồng với sẩn nhỏ vàng trắng ở giữa, tự biến mất trong vài ngày đầu mà không cần điều trị gọi là gì?","options":["Hồng ban nhiễm độc sơ sinh (Erythema toxicum neonatorum).","Viêm da cơ địa cấp tính khởi phát sớm sau khi sinh.","Chốc lây do tụ cầu vàng kháng thuốc bệnh viện.","Hội chứng bong vảy da do tụ cầu vàng tiết độc tố."],"answer":0,"explanation":"Hồng ban nhiễm độc sơ sinh là phát ban lành tính gặp ở gần 50% trẻ đủ tháng, tự hết sau vài ngày không cần can thiệp thuốc."},
+  {"id":84,"lessonId":32,"question":"Đặc điểm cấu trúc xương nào khiến trẻ em thường gặp kiểu gãy xương cành tươi khi bị chấn thương hơn so với người trưởng thành?","options":["Xương giàu chất hữu cơ, màng xương dày chắc và tính đàn hồi cao.","Xương giòn do mất hoàn toàn calci và màng xương rất mỏng dễ rách.","Các sụn tiếp hợp đã đóng kín sớm làm xương mất khả năng uốn cong.","Mật độ khoáng chất xương ở trẻ em cao hơn người lớn gấp 2 lần."],"answer":0,"explanation":"Xương trẻ em chứa nhiều chất hữu cơ và nước, màng xương dày chắc nên dễ uốn cong và gãy một bên vỏ tạo kiểu gãy cành tươi."},
+  {"id":85,"lessonId":33,"question":"Vị trí hẹp nhất của đường thở trên giải phẫu ở trẻ nhỏ dưới 8 tuổi là vị trí nào sau đây?","options":["Vùng sụn nhẫn (dưới thanh môn).","Vùng khe thanh môn (hai dây thanh âm).","Vùng cửa mũi sau ở phía vòm hầu.","Vùng ngã ba chia khí quản phế quản."],"answer":0,"explanation":"Ở trẻ em < 8 tuổi, vị trí hẹp nhất của đường thở là vòng sụn nhẫn (khác với người lớn là khe thanh môn), dễ phù nề gây tắc nghẽn."},
+  {"id":86,"lessonId":33,"question":"Khi tình trạng phù nề niêm mạc tăng lên 1 mm ở đường thở nhỏ của trẻ sơ sinh so với người lớn, kháng lực đường thở tăng vọt là do quy luật vật lý nào?","options":["Kháng lực tỷ lệ nghịch với lũy thừa bậc 4 của bán kính lòng ống.","Kháng lực tỷ lệ thuận với bình phương chiều dài của phế quản.","Kháng lực tỷ lệ thuận với thể tích khí cặn còn lưu lại trong phổi.","Kháng lực không phụ thuộc vào kích thước bán kính lòng đường thở."],"answer":0,"explanation":"Theo định luật Poiseuille, kháng lực đường thở tỷ lệ nghịch với r⁴ nên chỉ cần phù nề 1 mm ở đường thở nhỏ đã làm tăng kháng lực cực lớn."},
+  {"id":87,"lessonId":34,"question":"Một bé trai 3 tuổi đột ngột sốt cao 39,5°C, đau họng dữ dội, chảy nước dãi, ngồi cúi người ra trước chống tay và thở rít thì hít vào. Chẩn đoán cần nghĩ tới ngay và cấm khám họng thô bạo là bệnh lý nào?","options":["Viêm nắp thanh môn cấp tính (viêm thanh thiệt cấp).","Viêm tiểu phế quản cấp tính do virus hợp bào hô hấp.","Cơn hen phế quản cấp tính mức độ nhẹ ngoại trú.","Viêm phế quản cấp tính thông thường sau cảm lạnh."],"answer":0,"explanation":"Sốt cao, chảy nước dãi, tư thế kiềng 3 chân, không ho ông ổng là bệnh cảnh kinh điển của viêm nắp thanh môn cấp; tuyệt đối không đè lưỡi khám họng."},
+  {"id":88,"lessonId":34,"question":"Biện pháp xử trí đầu tay nào được khuyến cáo cho một trẻ 2 tuổi bị viêm thanh khí phế quản cấp (Croup) mức độ trung bình (thở rít khi nằm yên, co lõm ngực nhẹ)?","options":["Khí dung adrenaline kết hợp dùng dexamethasone đường uống hoặc tiêm.","Dùng kháng sinh liều cao đường tĩnh mạch đơn độc trong 10 ngày.","Phun khí dung salbutamol liều cao lặp lại mỗi 20 phút tại nhà.","Đặt nội khí quản cấp cứu ngay khi trẻ vẫn còn tỉnh và hồng hào."],"answer":0,"explanation":"Croup trung bình cần dùng corticosteroid (dexamethasone) để giảm viêm và khí dung adrenaline để giảm nhanh phù nề hạ thanh môn."},
+  {"id":89,"lessonId":34,"question":"Một bé trai 18 tháng tuổi đột ngột ho sặc sụa dữ dội, tím tái thoáng qua khi đang ngồi ăn hạt đậu phộng, sau đó khò khè một bên phổi. Nguyên nhân hàng đầu cần nghĩ đến là gì?","options":["Dị vật đường thở cần đánh giá và nội soi gắp dị vật.","Tràn dịch màng phổi lượng nhiều do vi khuẩn lao phổi.","Cơn khó thở kiểu hen phế quản do dị ứng thời tiết lạnh.","Viêm phổi thùy phải do vi khuẩn phế cầu kháng thuốc."],"answer":0,"explanation":"Hội chứng xâm nhập (đột ngột ho sặc sụa, tím tái khi ăn/chơi vật nhỏ) là bằng chứng mạnh nhất gợi ý dị vật đường thở."},
+  {"id":90,"lessonId":35,"question":"Tác nhân siêu vi thường gặp nhất gây bệnh viêm tiểu phế quản cấp tính ở trẻ nhỏ dưới 2 tuổi (đặc biệt dưới 6 tháng tuổi) là gì?","options":["Virus hợp bào hô hấp (RSV).","Vi khuẩn Streptococcus pneumoniae.","Vi khuẩn Mycoplasma pneumoniae.","Virus quai bị gây viêm tuyến mang tai."],"answer":0,"explanation":"RSV (Respiratory Syncytial Virus) là căn nguyên hàng đầu gây viêm tiểu phế quản cấp ở trẻ nhũ nhi."},
+  {"id":91,"lessonId":35,"question":"Điều trị nền tảng, an toàn và có bằng chứng rõ ràng nhất trong viêm tiểu phế quản cấp tính ở trẻ nhỏ khỏe mạnh là biện pháp nào?","options":["Chăm sóc hỗ trợ gồm hút thông thoáng mũi, đảm bảo dịch và oxy nếu SpO₂ giảm.","Sử dụng kháng sinh phổ rộng tĩnh mạch thường quy ngay từ ngày đầu tiên.","Dùng corticoid đường uống liều cao liên tục trong vòng 7 đến 10 ngày.","Khí dung salbutamol định kỳ mỗi 4 giờ cho mọi trường hợp nhập viện."],"answer":0,"explanation":"Viêm tiểu phế quản cấp chủ yếu điều trị hỗ trợ (thông thoáng mũi, bù dịch, oxy khi SpO₂ < 90–92%); không dùng kháng sinh, corticoid hay giãn phế quản thường quy."},
+  {"id":92,"lessonId":35,"question":"Một bé trai 3 tuổi nhập viện vì viêm phổi cộng đồng mức độ nặng. Khi chọn lựa kháng sinh kinh nghiệm ban đầu đường tĩnh mạch, cần bắt buộc bao phủ tác nhân vi khuẩn hàng đầu nào?","options":["Streptococcus pneumoniae (phế cầu khuẩn).","Pseudomonas aeruginosa kháng đa thuốc.","Clostridium difficile gây viêm đại tràng.","Mycobacterium tuberculosis kháng rifampicin."],"answer":0,"explanation":"Ở trẻ từ 3 tháng đến 5 tuổi, phế cầu (S. pneumoniae) là tác nhân vi khuẩn gây viêm phổi nặng phổ biến và nguy hiểm nhất cần bao phủ."},
+  {"id":93,"lessonId":36,"question":"Trong xét nghiệm tổng phân tích nước tiểu bằng que nhúng để tầm soát nhiễm trùng tiểu trẻ em, thông số nào có độ đặc hiệu cao nhất cho vi khuẩn đường ruột?","options":["Nitrite dương tính.","Protein vết thoáng qua.","Thể ketone dương tính.","Urobilinogen tăng nhẹ."],"answer":0,"explanation":"Nitrite dương tính có độ đặc hiệu rất cao (>95%) vì đa số vi khuẩn Gram âm (như E. coli) có men chuyển nitrate thành nitrite."},
+  {"id":94,"lessonId":36,"question":"Bất thường giải phẫu đường tiết niệu thường gặp nhất làm tăng nguy cơ nhiễm trùng tiểu tái phát và sẹo thận ở trẻ em là gì?","options":["Trào ngược bàng quang - niệu quản (VUR).","Sỏi san hô bể thận hai bên nguyên phát.","Hẹp bao quy đầu sinh lý ở trẻ dưới 1 tuổi.","Nang đơn độc vùng vỏ thận kích thước nhỏ."],"answer":0,"explanation":"Trào ngược bàng quang - niệu quản (VUR) là dị tật đường niệu hay gặp nhất ở trẻ nhiễm trùng tiểu tái phát."},
+  {"id":95,"lessonId":37,"question":"Tam chứng lâm sàng kinh điển gợi ý chẩn đoán viêm cầu thận cấp sau nhiễm liên cầu ở một bé trai 7 tuổi sau đợt viêm da mủ 2–3 tuần là gì?","options":["Phù nhẹ mặt và mi mắt, tiểu máu đại thể và tăng huyết áp.","Phù to toàn thân, tiểu đạm ồ ạt và hạ huyết áp tư thế.","Tiểu buốt rắt, sốt cao rét run và ấn đau hố thắt lưng.","Tiểu nhiều lần về đêm, uống nhiều nước và sụt cân nhanh."],"answer":0,"explanation":"Hội chứng viêm cầu thận cấp điển hình gồm: phù, tiểu máu (màu nước xá xị/cola) và tăng huyết áp sau nhiễm liên cầu (họng 1–2 tuần, da 2–3 tuần)."},
+  {"id":96,"lessonId":37,"question":"Diễn tiến xét nghiệm bổ thể huyết thanh điển hình giúp củng cố chẩn đoán viêm cầu thận cấp sau nhiễm liên cầu là kết quả nào?","options":["Bổ thể C3 giảm thấp giai đoạn cấp và tự hồi phục sau 6–8 tuần.","Bổ thể C3 tăng rất cao ngay từ đầu và kéo dài suốt cả năm.","Bổ thể C4 giảm rất sâu trong khi bổ thể C3 luôn bình thường.","Cả C3 và C4 đều không thay đổi trong suốt diễn tiến của bệnh."],"answer":0,"explanation":"Trong viêm cầu thận cấp sau nhiễm liên cầu, C3 giảm rõ rệt ở giai đoạn cấp do hoạt hóa bổ thể con đường tắt và thường về bình thường sau 6–8 tuần."},
+  {"id":97,"lessonId":37,"question":"Biến chứng cấp tính đe dọa tính mạng cần theo dõi sát nhất trong tuần đầu nhập viện của bệnh nhi viêm cầu thận cấp sau nhiễm liên cầu là gì?","options":["Suy tim cấp, phù phổi cấp và bệnh não tăng huyết áp.","Tắc mạch vành cấp tính và vỡ phình động mạch chủ.","Xuất huyết tiêu hóa trên do loét hành tá tràng cấp.","Hôn mê tăng áp lực thẩm thấu do tăng đường huyết."],"answer":0,"explanation":"Giữ muối nước và tăng huyết áp cấp có thể dẫn tới 3 biến chứng nặng giai đoạn đầu: phù phổi cấp, suy tim cấp và bệnh não tăng huyết áp."},
+  {"id":98,"lessonId":38,"question":"Tiêu chuẩn xét nghiệm bắt buộc để chẩn đoán xác định hội chứng thận hư ở trẻ em (gồm đạm niệu ngưỡng thận hư và giảm albumin máu) là gì?","options":["Đạm niệu ≥ 50 mg/kg/24h (hoặc uPCR ≥ 200 mg/mmol) và albumin máu < 25 g/L.","Đạm niệu ≥ 10 mg/kg/24h và albumin máu giảm nhẹ xuống dưới 38 g/L.","Tiểu máu vi thể kéo dài kèm bổ thể C3 giảm dưới mức bình thường.","Bạch cầu niệu tăng cao kèm cấy nước tiểu dương tính với E. coli."],"answer":0,"explanation":"Tiêu chuẩn chẩn đoán hội chứng thận hư: phù + đạm niệu ngưỡng thận hư (≥ 50 mg/kg/24h hoặc uPCR ≥ 200 mg/mmol) + albumin máu < 25 g/L (kèm tăng cholesterol)."},
+  {"id":99,"lessonId":38,"question":"Một bé trai 5 tuổi đang điều trị hội chứng thận hư đột ngột sốt cao 39°C, đau bụng lan tỏa, ấn có phản ứng thành bụng và dịch ổ bụng nhiều bạch cầu đa nhân. Biến chứng cấp tính cần xử trí ngay là gì?","options":["Viêm phúc mạc tiên phát (thường do phế cầu khuẩn Streptococcus pneumoniae).","Viêm cầu thận cấp tính sau nhiễm liên cầu trùng hợp cùng thời điểm.","Sỏi mật cấp tính do tăng cholesterol máu kéo dài nhiều tháng.","Xoắn tinh hoàn cấp tính hai bên do tình trạng phù nề vùng bìu."],"answer":0,"explanation":"Trẻ hội chứng thận hư mất IgG và bổ thể qua nước tiểu nên rất dễ bị viêm phúc mạc tiên phát (tác nhân hàng đầu là phế cầu khuẩn)."},
+  {"id":100,"lessonId":38,"question":"Phác đồ điều trị tấn công đầu tay cho một trẻ từ 1 đến 12 tuổi mắc hội chứng thận hư nguyên phát lần đầu không có dấu hiệu không điển hình là gì?","options":["Prednisolone (corticosteroid) đường uống liều 60 mg/m²/ngày (tối đa 60 mg).","Cyclophosphamide đường tĩnh mạch liều cao phối hợp lợi tiểu quai.","Tacrolimus đường uống đơn độc không cần sử dụng corticosteroid.","Truyền tĩnh mạch albumin người mỗi ngày suốt 6 tuần liên tục."],"answer":0,"explanation":"Đa số trẻ em (1–12 tuổi) mắc hội chứng thận hư tổn thương tối thiểu đáp ứng tốt với corticosteroid uống đầu tay (Prednisolone 60 mg/m²/ngày hoặc 2 mg/kg/ngày)."}
+];
+
+    // =========================================================================
+    // 2. INDEXEDDB WRAPPER (WITH GRACEFUL FALLBACK)
+    // =========================================================================
+    const Storage = {
+      db: null,
+      fallbackMode: false,
+
+      async init() {
+        if (!window.indexedDB) {
+          this.fallbackMode = true;
+          this._updateBadge();
+          return;
+        }
+        try {
+          this.db = await new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains('questions')) {
+                db.createObjectStore('questions', { keyPath: 'id' });
+              }
+              if (!db.objectStoreNames.contains('history')) {
+                db.createObjectStore('history', { keyPath: 'id' });
+              }
+              if (!db.objectStoreNames.contains('progress')) {
+                db.createObjectStore('progress', { keyPath: 'questionId' });
+              }
+              if (!db.objectStoreNames.contains('wrongBank')) {
+                db.createObjectStore('wrongBank', { keyPath: 'questionId' });
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+          });
+        } catch (err) {
+          console.warn('IndexedDB unavailable, falling back to localStorage:', err);
+          this.fallbackMode = true;
+        }
+        this._updateBadge();
+      },
+
+      _updateBadge() {
+        const el = document.getElementById('storageBadge');
+        if (!el) return;
+        if (this.fallbackMode) {
+          el.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200';
+          el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>LocalStorage';
+        } else {
+          el.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+          el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>IndexedDB';
+        }
+      },
+
+      async getAll(storeName) {
+        if (this.fallbackMode) {
+          try {
+            return JSON.parse(localStorage.getItem(`${DB_NAME}_${storeName}`) || '[]');
+          } catch { return []; }
+        }
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      },
+
+      async put(storeName, item) {
+        if (this.fallbackMode) {
+          const list = await this.getAll(storeName);
+          const key = storeName === 'questions' || storeName === 'history' ? 'id' : 'questionId';
+          const idx = list.findIndex(x => x[key] === item[key]);
+          if (idx >= 0) list[idx] = item; else list.push(item);
+          localStorage.setItem(`${DB_NAME}_${storeName}`, JSON.stringify(list));
+          return;
+        }
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).put(item);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+
+      async putMany(storeName, items) {
+        if (!items || !items.length) return;
+        if (this.fallbackMode) {
+          const list = await this.getAll(storeName);
+          const key = storeName === 'questions' || storeName === 'history' ? 'id' : 'questionId';
+          const map = new Map(list.map(x => [x[key], x]));
+          for (const it of items) map.set(it[key], it);
+          localStorage.setItem(`${DB_NAME}_${storeName}`, JSON.stringify(Array.from(map.values())));
+          return;
+        }
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          for (const it of items) store.put(it);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+
+      async delete(storeName, keyVal) {
+        if (this.fallbackMode) {
+          const list = await this.getAll(storeName);
+          const key = storeName === 'questions' || storeName === 'history' ? 'id' : 'questionId';
+          const filtered = list.filter(x => x[key] !== keyVal);
+          localStorage.setItem(`${DB_NAME}_${storeName}`, JSON.stringify(filtered));
+          return;
+        }
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).delete(keyVal);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+
+      async clear(storeName) {
+        if (this.fallbackMode) {
+          localStorage.removeItem(`${DB_NAME}_${storeName}`);
+          return;
+        }
+        return new Promise((resolve, reject) => {
+          const tx = this.db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).clear();
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+    };
+
+    // =========================================================================
+    // 3. GLOBAL STATE
+    // =========================================================================
+    const State = {
+      activeTab: 'dashboard',
+      questions: [],        // Array sorted by id
+      questionMap: new Map(), // id -> question
+      progressMap: new Map(), // questionId -> { questionId, attempts, correct, lastResult, lastAt }
+      wrongSet: new Set(),    // Set of questionId currently in wrongBank
+      history: [],            // Array sorted newest first
+
+      // Practice state
+      practice: {
+        mode: 'setup', // 'setup' | 'active' | 'done'
+        filterLesson: 'all',
+        rangeFrom: 1,
+        rangeTo: MAX_SLOTS,
+        filterStatus: 'all', // 'all' | 'unattempted' | 'wrong'
+        limit: 'all',
+        shuffleOptions: true,
+        items: [], // [{ q, shuffledOptions: [{text, origIdx}], answered: false, selectedOrigIdx: null, isCorrect: false }]
+        currentIdx: 0,
+        correctCount: 0,
+        wrongCount: 0,
+        sessionWrongIds: [],
+        startTime: 0,
+        endTime: 0,
+        title: 'Luyện tập',
+      },
+
+      // Exam state
+      exam: {
+        mode: 'setup', // 'setup' | 'active' | 'result'
+        size: 40,
+        durationMin: 40,
+        scopeMode: 'all', // 'all' | 'lessons'
+        selectedLessons: [],
+        items: [], // [{ q, shuffledOptions: [{text, origIdx}], selectedOrigIdx: null, flagged: false }]
+        currentIdx: 0,
+        startTime: 0,
+        remainingSec: 0,
+        timerId: null,
+        reviewFilter: 'all', // 'all' | 'wrong' | 'correct' | 'unanswered'
+        lastRecord: null,
+      },
+
+      // Bank Manager state
+      bank: {
+        slotRangeStart: 1, // 1..7501 step 500
+        searchQuery: '',
+        filterLesson: 'all',
+        page: 1,
+        pageSize: 25,
+        mergeMode: 'overwrite', // 'overwrite' | 'keep'
+      }
+    };
+
+    // =========================================================================
+    // 4. UTILITIES
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Fisher–Yates shuffle (returns new array)
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function buildShuffledOptions(q, doShuffle = true) {
+      const indexed = (q.options || []).map((text, origIdx) => ({ text, origIdx }));
+      return doShuffle ? shuffleArray(indexed) : indexed;
+    }
+
+    function formatMMSS(totalSec) {
+      const s = Math.max(0, Math.floor(totalSec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function formatScore10(correct, total) {
+      if (!total) return '0,00';
+      return ((correct / total) * 10).toFixed(2).replace('.', ',');
+    }
+
+    function formatDateTime(ts) {
+      try {
+        return new Date(ts).toLocaleString('vi-VN', {
+          day: '2-digit', month: '2-digit', year: 'numeric',
+          hour: '2-digit', minute: '2-digit'
+        });
+      } catch { return ''; }
+    }
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+    function showToast(msg, type = 'info') {
+      const c = document.getElementById('toastContainer');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        warning: 'bg-amber-500 text-white',
+        info: 'bg-slate-800 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 transition-all ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+
+    function openModal({ title, bodyHtml, footerButtons = [], maxWidth = 'max-w-2xl' }) {
+      const overlay = document.getElementById('modalOverlay');
+      const card = document.getElementById('modalCard');
+      card.className = `bg-white rounded-2xl shadow-2xl border border-slate-200 w-full ${maxWidth} max-h-[90vh] flex flex-col overflow-hidden`;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').innerHTML = bodyHtml;
+      const footer = document.getElementById('modalFooter');
+      footer.innerHTML = '';
+      if (!footerButtons.length) {
+        const btn = document.createElement('button');
+        btn.className = 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition-colors';
+        btn.textContent = 'Đóng';
+        btn.onclick = closeModal;
+        footer.appendChild(btn);
+      } else {
+        footerButtons.forEach(b => {
+          const btn = document.createElement('button');
+          btn.className = b.className || 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium transition-colors';
+          btn.textContent = b.label;
+          btn.onclick = () => {
+            if (b.onClick) b.onClick();
+            if (b.close !== false) closeModal();
+          };
+          footer.appendChild(btn);
+        });
+      }
+      overlay.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.add('hidden');
+    }
+
+    function updateHeaderBadge() {
+      const el = document.getElementById('headerLoadedBadge');
+      if (el) el.textContent = `${State.questions.length.toLocaleString('vi-VN')} / 8.000`;
+    }
+
+    function rebuildQuestionMap() {
+      State.questions.sort((a, b) => a.id - b.id);
+      State.questionMap = new Map(State.questions.map(q => [q.id, q]));
+      updateHeaderBadge();
+    }
+
+    // =========================================================================
+    // 5. DATA INITIALIZATION & SEEDING
+    // =========================================================================
+    async function loadAllData() {
+      await Storage.init();
+      let qs = await Storage.getAll('questions');
+      if (!qs || qs.length === 0) {
+        // Seed exact 100 verbatim questions on first load
+        await Storage.putMany('questions', INITIAL_QUESTIONS);
+        qs = INITIAL_QUESTIONS.slice();
+      }
+      State.questions = qs;
+      rebuildQuestionMap();
+
+      const prog = await Storage.getAll('progress');
+      State.progressMap = new Map(prog.map(p => [p.questionId, p]));
+
+      const wrong = await Storage.getAll('wrongBank');
+      State.wrongSet = new Set(wrong.map(w => w.questionId));
+
+      const hist = await Storage.getAll('history');
+      State.history = hist.sort((a, b) => b.timestamp - a.timestamp);
+    }
+
+    async function recordAnswerResult(questionId, isCorrect) {
+      const existing = State.progressMap.get(questionId) || {
+        questionId,
+        attempts: 0,
+        correct: 0,
+        lastResult: isCorrect ? 'correct' : 'wrong',
+        lastAt: Date.now()
+      };
+      existing.attempts += 1;
+      if (isCorrect) existing.correct += 1;
+      existing.lastResult = isCorrect ? 'correct' : 'wrong';
+      existing.lastAt = Date.now();
+      State.progressMap.set(questionId, existing);
+      await Storage.put('progress', existing);
+
+      if (isCorrect) {
+        if (State.wrongSet.has(questionId)) {
+          State.wrongSet.delete(questionId);
+          await Storage.delete('wrongBank', questionId);
+        }
+      } else {
+        if (!State.wrongSet.has(questionId)) {
+          State.wrongSet.add(questionId);
+          await Storage.put('wrongBank', { questionId, addedAt: Date.now() });
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      State.activeTab = tabName;
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        if (isActive) {
+          btn.classList.add('bg-clinical-teal', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
+        } else {
+          btn.classList.remove('bg-clinical-teal', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100');
+        }
+      });
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`view-${tabName}`);
+      if (activeSec) {
+        activeSec.classList.remove('hidden');
+        renderCurrentTab();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentTab() {
+      if (State.activeTab === 'dashboard') renderDashboard();
+      else if (State.activeTab === 'practice') renderPractice();
+      else if (State.activeTab === 'exam') renderExam();
+      else if (State.activeTab === 'history') renderHistory();
+      else if (State.activeTab === 'bank') renderBank();
+    }
+
+    // =========================================================================
+    // 7. VIEW: DASHBOARD (Tổng quan)
+    // =========================================================================
+    function renderDashboard() {
+      const container = document.getElementById('view-dashboard');
+      const totalLoaded = State.questions.length;
+      const pctLoaded = ((totalLoaded / MAX_SLOTS) * 100).toFixed(2);
+
+      // Compute stats
+      let practicedCount = 0;
+      let totalAttempts = 0;
+      let totalCorrectAttempts = 0;
+      for (const q of State.questions) {
+        const p = State.progressMap.get(q.id);
+        if (p && p.attempts > 0) {
+          practicedCount++;
+          totalAttempts += p.attempts;
+          totalCorrectAttempts += p.correct;
+        }
+      }
+      const practiceAcc = totalAttempts > 0 ? Math.round((totalCorrectAttempts / totalAttempts) * 100) : 0;
+      const examCount = State.history.length;
+      const avgScore = examCount > 0
+        ? (State.history.reduce((s, h) => s + (h.correct / h.total) * 10, 0) / examCount).toFixed(2).replace('.', ',')
+        : '—';
+      const wrongCount = Array.from(State.wrongSet).filter(id => State.questionMap.has(id)).length;
+
+      // Per-lesson aggregation
+      const lessonStats = LESSONS.map(l => {
+        const lqs = State.questions.filter(q => q.lessonId === l.id);
+        let lAtt = 0, lCor = 0, lDone = 0;
+        for (const q of lqs) {
+          const p = State.progressMap.get(q.id);
+          if (p && p.attempts > 0) {
+            lDone++;
+            lAtt += p.attempts;
+            lCor += p.correct;
+          }
+        }
+        return {
+          ...l,
+          count: lqs.length,
+          done: lDone,
+          acc: lAtt > 0 ? Math.round((lCor / lAtt) * 100) : null
+        };
+      });
+
+      container.innerHTML = `
+        <div class="space-y-6">
+          <!-- KPI Row -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+              <div class="text-xs font-medium text-slate-500 mb-1">Tổng câu đã nạp</div>
+              <div class="text-xl sm:text-2xl font-bold text-clinical-teal">${totalLoaded.toLocaleString('vi-VN')} <span class="text-xs font-normal text-slate-400">/ 8.000</span></div>
+              <div class="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-clinical-teal rounded-full" style="width:${Math.max(1.2, Math.min(100, (totalLoaded / MAX_SLOTS) * 100))}%"></div>
+              </div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+              <div class="text-xs font-medium text-slate-500 mb-1">Số câu đã luyện</div>
+              <div class="text-xl sm:text-2xl font-bold text-slate-900">${practicedCount.toLocaleString('vi-VN')}</div>
+              <div class="text-[11px] text-slate-400 mt-1">${totalLoaded ? Math.round((practicedCount / totalLoaded) * 100) : 0}% kho đã nạp</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+              <div class="text-xs font-medium text-slate-500 mb-1">Chính xác luyện tập</div>
+              <div class="text-xl sm:text-2xl font-bold text-clinical-emerald">${practiceAcc}%</div>
+              <div class="text-[11px] text-slate-400 mt-1">${totalCorrectAttempts} / ${totalAttempts} lượt đúng</div>
+            </div>
+            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 shadow-sm">
+              <div class="text-xs font-medium text-slate-500 mb-1">Thi thử / Điểm TB</div>
+              <div class="text-xl sm:text-2xl font-bold text-clinical-sky">${examCount} <span class="text-xs font-normal text-slate-400">lần · ${avgScore}/10</span></div>
+              <div class="text-[11px] text-slate-400 mt-1">Thang điểm 10 chuẩn</div>
+            </div>
+            <div class="col-span-2 lg:col-span-1 bg-white rounded-2xl p-4 sm:p-5 border border-rose-200/70 shadow-sm">
+              <div class="text-xs font-medium text-rose-600 mb-1">Câu đang sai cần ôn</div>
+              <div class="text-xl sm:text-2xl font-bold text-clinical-rose">${wrongCount}</div>
+              ${wrongCount > 0
+                ? `<button onclick="launchWrongBankPractice()" class="mt-1.5 text-xs font-semibold text-clinical-rose hover:underline">Làm lại ngay →</button>`
+                : `<div class="text-[11px] text-emerald-600 mt-1">Rất tốt, chưa có câu sai!</div>`
+              }
+            </div>
+          </div>
+
+          <!-- Progress & Quick Import Banner -->
+          <div class="bg-gradient-to-r from-teal-700 to-sky-700 rounded-2xl p-5 sm:p-6 text-white shadow-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-1.5 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 text-teal-50 text-xs font-medium">
+                  Tiến độ ngân hàng: ${totalLoaded.toLocaleString('vi-VN')} / 8.000 câu (${pctLoaded}%)
+                </div>
+                <h2 class="text-lg sm:text-xl font-bold">Sẵn sàng mở rộng lên đủ 8.000 câu hỏi Nhi khoa</h2>
+                <p class="text-xs sm:text-sm text-teal-50/90 leading-relaxed">
+                  Hiện đã có sẵn 100 câu gốc nguyên văn trải đều 38 bài học (ID 1–100). Các vị trí <strong>101–8.000</strong> có thể nạp ngay bằng file <code class="px-1.5 py-0.5 bg-white/20 rounded text-[11px]">ngan_hang_nhi_khoa_820_cau.json</code> hoặc các gói JSON tiếp theo tại mục <strong>Kho 8.000 câu &amp; Nhập JSON</strong>.
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                ${wrongCount > 0 ? `
+                  <button onclick="launchWrongBankPractice()" class="px-4 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold shadow-sm transition-all">
+                    Làm lại kho câu sai (${wrongCount} câu)
+                  </button>
+                ` : ''}
+                <button onclick="switchTab('bank')" class="px-4 py-2.5 rounded-xl bg-white text-teal-800 hover:bg-teal-50 text-sm font-semibold shadow-sm transition-all">
+                  Nhập JSON ngay →
+                </button>
+              </div>
+            </div>
+            <div class="mt-4 h-2.5 bg-white/20 rounded-full overflow-hidden">
+              <div class="h-full bg-teal-300 rounded-full transition-all duration-500" style="width:${Math.max(1.25, Math.min(100, (totalLoaded / MAX_SLOTS) * 100))}%"></div>
+            </div>
+          </div>
+
+          <!-- 38 Lessons Grid -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Danh mục 38 bài học Nhi khoa</h2>
+                <p class="text-xs text-slate-500">Chọn trực tiếp một bài học để bắt đầu luyện tập với xáo trộn đáp án ngẫu nhiên.</p>
+              </div>
+              <button onclick="switchTab('practice')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-clinical-teal hover:bg-clinical-tealHover text-white text-xs font-semibold transition-colors">
+                Luyện tập tổng hợp
+              </button>
+            </div>
+            <div class="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
+              ${lessonStats.map(l => `
+                <div class="group p-4 rounded-xl border border-slate-200/90 hover:border-teal-400 hover:shadow-sm bg-slate-50/40 hover:bg-white transition-all flex flex-col justify-between gap-3">
+                  <div class="flex items-start gap-3">
+                    <span class="w-8 h-8 rounded-lg bg-teal-50 text-clinical-teal font-bold text-xs flex items-center justify-center shrink-0 border border-teal-100">
+                      ${l.id}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <h3 class="text-sm font-semibold text-slate-800 group-hover:text-clinical-teal transition-colors leading-snug">
+                        ${escapeHtml(l.title)}
+                      </h3>
+                      <div class="flex items-center flex-wrap gap-x-3 gap-y-1 mt-1.5 text-[11px] text-slate-500">
+                        <span class="font-medium text-slate-700">${l.count} câu đã nạp</span>
+                        <span>Đã luyện: ${l.done}/${l.count}</span>
+                        ${l.acc !== null ? `<span class="font-semibold ${l.acc >= 70 ? 'text-clinical-emerald' : 'text-clinical-rose'}">Đúng ${l.acc}%</span>` : '<span class="text-slate-400">Chưa luyện</span>'}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <div class="flex-1 mr-3 h-1.5 bg-slate-200/70 rounded-full overflow-hidden">
+                      <div class="h-full bg-clinical-teal rounded-full" style="width:${l.count ? Math.round((l.done / l.count) * 100) : 0}%"></div>
+                    </div>
+                    <button onclick="launchLessonPractice(${l.id})" ${l.count === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${l.count > 0 ? 'bg-teal-50 text-clinical-teal hover:bg-clinical-teal hover:text-white' : 'bg-slate-100 text-slate-400 cursor-not-allowed'}">
+                      Luyện bài này
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. VIEW: PRACTICE MODE (Luyện tập)
+    // =========================================================================
+    function launchLessonPractice(lessonId) {
+      State.practice.filterLesson = String(lessonId);
+      State.practice.filterStatus = 'all';
+      State.practice.rangeFrom = 1;
+      State.practice.rangeTo = MAX_SLOTS;
+      State.practice.limit = 'all';
+      startPracticeSessionFromConfig(`Luyện tập Bài ${lessonId}: ${LESSON_MAP[lessonId] || ''}`);
+      switchTab('practice');
+    }
+
+    function launchWrongBankPractice() {
+      const ids = Array.from(State.wrongSet).filter(id => State.questionMap.has(id));
+      if (!ids.length) {
+        showToast('Hiện không có câu hỏi sai nào trong kho.', 'info');
+        return;
+      }
+      launchPracticeByIds(ids, `Làm lại kho câu sai (${ids.length} câu)`);
+    }
+
+    function launchPracticeByIds(ids, title) {
+      const qs = ids.map(id => State.questionMap.get(id)).filter(Boolean);
+      if (!qs.length) {
+        showToast('Không tìm thấy câu hỏi tương ứng trong ngân hàng.', 'warning');
+        return;
+      }
+      const p = State.practice;
+      p.title = title || `Luyện tập (${qs.length} câu)`;
+      p.mode = 'active';
+      p.items = shuffleArray(qs).map(q => ({
+        q,
+        shuffledOptions: buildShuffledOptions(q, p.shuffleOptions),
+        answered: false,
+        selectedOrigIdx: null,
+        isCorrect: false
+      }));
+      p.currentIdx = 0;
+      p.correctCount = 0;
+      p.wrongCount = 0;
+      p.sessionWrongIds = [];
+      p.startTime = Date.now();
+      p.endTime = 0;
+      switchTab('practice');
+    }
+
+    function getFilteredPracticeQuestions() {
+      const p = State.practice;
+      const from = Math.max(1, parseInt(p.rangeFrom, 10) || 1);
+      const to = Math.min(MAX_SLOTS, parseInt(p.rangeTo, 10) || MAX_SLOTS);
+      return State.questions.filter(q => {
+        if (q.id < from || q.id > to) return false;
+        if (p.filterLesson !== 'all' && q.lessonId !== Number(p.filterLesson)) return false;
+        if (p.filterStatus === 'unattempted') {
+          const pr = State.progressMap.get(q.id);
+          if (pr && pr.attempts > 0) return false;
+        } else if (p.filterStatus === 'wrong') {
+          if (!State.wrongSet.has(q.id)) return false;
+        }
+        return true;
+      });
+    }
+
+    function startPracticeSessionFromConfig(customTitle) {
+      let pool = getFilteredPracticeQuestions();
+      if (!pool.length) {
+        showToast('Không có câu hỏi nào khớp với bộ lọc hiện tại.', 'warning');
+        return;
+      }
+      pool = shuffleArray(pool);
+      const p = State.practice;
+      if (p.limit !== 'all') {
+        const n = Math.max(1, parseInt(p.limit, 10) || pool.length);
+        pool = pool.slice(0, n);
+      }
+      p.title = customTitle || (p.filterLesson === 'all' ? 'Luyện tập tổng hợp' : `Bài ${p.filterLesson}: ${LESSON_MAP[Number(p.filterLesson)]}`);
+      p.mode = 'active';
+      p.items = pool.map(q => ({
+        q,
+        shuffledOptions: buildShuffledOptions(q, p.shuffleOptions),
+        answered: false,
+        selectedOrigIdx: null,
+        isCorrect: false
+      }));
+      p.currentIdx = 0;
+      p.correctCount = 0;
+      p.wrongCount = 0;
+      p.sessionWrongIds = [];
+      p.startTime = Date.now();
+      p.endTime = 0;
+      renderPractice();
+    }
+
+    function renderPractice() {
+      const container = document.getElementById('view-practice');
+      const p = State.practice;
+
+      if (p.mode === 'setup') {
+        const matched = getFilteredPracticeQuestions().length;
+        container.innerHTML = `
+          <div class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">Thiết lập phiên luyện tập</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Chế độ luyện tập khóa <strong>1 lần chọn duy nhất</strong> — xem ngay đáp án đúng và giải thích sau mỗi câu.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Chọn bài học</label>
+                  <select id="pracLesson" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-clinical-teal">
+                    <option value="all" ${p.filterLesson === 'all' ? 'selected' : ''}>Tất cả 38 bài học</option>
+                    ${LESSONS.map(l => `<option value="${l.id}" ${String(p.filterLesson) === String(l.id) ? 'selected' : ''}>Bài ${l.id}: ${escapeHtml(l.title)}</option>`).join('')}
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Từ câu (ID 1..8000)</label>
+                  <input id="pracFrom" type="number" min="1" max="8000" value="${p.rangeFrom}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-clinical-teal" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Đến câu (ID 1..8000)</label>
+                  <input id="pracTo" type="number" min="1" max="8000" value="${p.rangeTo}" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-clinical-teal" />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Trạng thái câu hỏi</label>
+                  <select id="pracStatus" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-clinical-teal">
+                    <option value="all" ${p.filterStatus === 'all' ? 'selected' : ''}>Tất cả câu hợp lệ</option>
+                    <option value="unattempted" ${p.filterStatus === 'unattempted' ? 'selected' : ''}>Chỉ câu chưa làm</option>
+                    <option value="wrong" ${p.filterStatus === 'wrong' ? 'selected' : ''}>Chỉ câu từng làm sai</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Số câu trong phiên</label>
+                  <select id="pracLimit" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-clinical-teal">
+                    <option value="all" ${p.limit === 'all' ? 'selected' : ''}>Tất cả câu khớp lọc</option>
+                    <option value="10" ${p.limit === '10' ? 'selected' : ''}>10 câu</option>
+                    <option value="20" ${p.limit === '20' ? 'selected' : ''}>20 câu</option>
+                    <option value="30" ${p.limit === '30' ? 'selected' : ''}>30 câu</option>
+                    <option value="50" ${p.limit === '50' ? 'selected' : ''}>50 câu</option>
+                    <option value="100" ${p.limit === '100' ? 'selected' : ''}>100 câu</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="flex items-center gap-2.5 p-3.5 rounded-xl bg-teal-50/70 border border-teal-200/80 cursor-pointer">
+                <input id="pracShuffle" type="checkbox" ${p.shuffleOptions ? 'checked' : ''} class="w-4 h-4 accent-clinical-teal rounded" />
+                <span class="text-sm font-medium text-teal-900">Xáo trộn ngẫu nhiên đáp án mỗi lần luyện (A/B/C/D)</span>
+              </label>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <div class="text-sm text-slate-600">
+                  Tìm thấy <strong id="pracMatchCount" class="text-clinical-teal">${matched}</strong> câu hỏi phù hợp
+                </div>
+                <div class="flex items-center gap-2">
+                  ${State.wrongSet.size > 0 ? `
+                    <button onclick="launchWrongBankPractice()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-clinical-rose text-sm font-semibold border border-rose-200 transition-colors">
+                      Kho câu sai (${Array.from(State.wrongSet).filter(id => State.questionMap.has(id)).length})
+                    </button>
+                  ` : ''}
+                  <button onclick="startPracticeSessionFromConfig()" class="px-6 py-2.5 rounded-xl bg-clinical-teal hover:bg-clinical-tealHover text-white text-sm font-semibold shadow-sm transition-all">
+                    Bắt đầu luyện tập →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const updateCount = () => {
+          p.filterLesson = document.getElementById('pracLesson').value;
+          p.rangeFrom = document.getElementById('pracFrom').value;
+          p.rangeTo = document.getElementById('pracTo').value;
+          p.filterStatus = document.getElementById('pracStatus').value;
+          p.limit = document.getElementById('pracLimit').value;
+          p.shuffleOptions = document.getElementById('pracShuffle').checked;
+          document.getElementById('pracMatchCount').textContent = getFilteredPracticeQuestions().length;
+        };
+        ['pracLesson','pracFrom','pracTo','pracStatus','pracLimit','pracShuffle'].forEach(id => {
+          document.getElementById(id).addEventListener('change', updateCount);
+          document.getElementById(id).addEventListener('input', updateCount);
+        });
+        return;
+      }
+
+      if (p.mode === 'active') {
+        const item = p.items[p.currentIdx];
+        const total = p.items.length;
+        const q = item.q;
+        const remaining = total - (p.correctCount + p.wrongCount);
+        const progressPct = Math.round(((p.currentIdx + (item.answered ? 1 : 0)) / total) * 100);
+        const isLast = p.currentIdx === total - 1;
+
+        container.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-4">
+            <!-- Top status bar -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <button onclick="confirmExitPractice()" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 shrink-0">
+                    ← Thoát
+                  </button>
+                  <span class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(p.title)}</span>
+                </div>
+                <div class="flex items-center gap-2 text-xs font-semibold">
+                  <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-clinical-emerald border border-emerald-200">Đúng: ${p.correctCount}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-clinical-rose border border-rose-200">Sai: ${p.wrongCount}</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">Còn lại: ${remaining}</span>
+                </div>
+              </div>
+              <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-clinical-teal rounded-full transition-all duration-300" style="width:${progressPct}%"></div>
+              </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-clinical-sky text-xs font-bold border border-sky-200">
+                    Câu STT gốc: #${q.id} / 8000
+                  </span>
+                  <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-clinical-teal text-xs font-semibold border border-teal-200">
+                    Bài ${q.lessonId}: ${escapeHtml(LESSON_MAP[q.lessonId] || '')}
+                  </span>
+                </div>
+                <span class="text-xs font-bold text-slate-500">Câu ${p.currentIdx + 1} / ${total}</span>
+              </div>
+
+              <div class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed whitespace-pre-wrap">${escapeHtml(q.question)}</div>
+
+              <!-- Options -->
+              <div class="space-y-2.5">
+                ${item.shuffledOptions.map((opt, idx) => {
+                  const letter = LETTERS[idx] || String(idx + 1);
+                  let cls = 'w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-start gap-3 ';
+                  let badgeCls = 'w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ';
+                  let iconHtml = '';
+                  if (!item.answered) {
+                    cls += 'border-slate-200 hover:border-clinical-teal hover:bg-teal-50/40 bg-white cursor-pointer';
+                    badgeCls += 'bg-slate-100 text-slate-700';
+                  } else {
+                    const isCorrectOpt = opt.origIdx === q.answer;
+                    const isSelected = opt.origIdx === item.selectedOrigIdx;
+                    cls += 'cursor-default ';
+                    if (isCorrectOpt) {
+                      cls += 'border-clinical-emerald bg-emerald-50/80 text-emerald-950';
+                      badgeCls += 'bg-clinical-emerald text-white';
+                      iconHtml = '<span class="ml-auto text-clinical-emerald font-bold text-base shrink-0">✓</span>';
+                    } else if (isSelected && !isCorrectOpt) {
+                      cls += 'border-clinical-rose bg-rose-50/80 text-rose-950';
+                      badgeCls += 'bg-clinical-rose text-white';
+                      iconHtml = '<span class="ml-auto text-clinical-rose font-bold text-base shrink-0">✕</span>';
+                    } else {
+                      cls += 'border-slate-100 bg-slate-50/60 text-slate-500 opacity-75';
+                      badgeCls += 'bg-slate-200 text-slate-500';
+                    }
+                  }
+                  return `
+                    <button type="button" ${item.answered ? 'disabled' : `onclick="answerPracticeOption(${idx})"`} class="${cls}">
+                      <span class="${badgeCls}">${letter}</span>
+                      <span class="text-sm sm:text-[15px] leading-relaxed flex-1">${escapeHtml(opt.text)}</span>
+                      ${iconHtml}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Feedback & Explanation -->
+              ${item.answered ? `
+                <div class="p-4 rounded-xl border ${item.isCorrect ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'} space-y-2">
+                  <div class="flex items-center gap-2 font-bold text-sm ${item.isCorrect ? 'text-clinical-emerald' : 'text-clinical-rose'}">
+                    ${item.isCorrect ? '✓ Chính xác!' : '✕ Chưa chính xác — đã lưu vào kho câu sai để ôn lại.'}
+                  </div>
+                  <div class="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap"><strong class="text-slate-900">Giải thích:</strong> ${escapeHtml(q.explanation || 'Chưa có giải thích.')}</div>
+                </div>
+                <div class="flex justify-end pt-1">
+                  <button onclick="nextPracticeQuestion()" class="px-6 py-3 rounded-xl bg-clinical-teal hover:bg-clinical-tealHover text-white text-sm font-bold shadow-sm transition-all flex items-center gap-2">
+                    ${isLast ? 'Xem kết quả luyện tập' : 'Câu tiếp theo →'}
+                  </button>
+                </div>
+              ` : `
+                <p class="text-[11px] text-slate-400">Chỉ được chọn 1 lần duy nhất. Nhấn phím <kbd class="px-1 py-0.5 bg-slate-100 border rounded text-[10px]">1–4</kbd> để chọn nhanh.</p>
+              `}
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Mode: done
+      const total = p.items.length;
+      const pct = total ? Math.round((p.correctCount / total) * 100) : 0;
+      const elapsedSec = Math.max(1, Math.round((p.endTime - p.startTime) / 1000));
+      const wrongItemsCount = p.sessionWrongIds.length;
+
+      // Per lesson breakdown
+      const lMap = new Map();
+      p.items.forEach(it => {
+        const lid = it.q.lessonId;
+        const cur = lMap.get(lid) || { lid, total: 0, correct: 0 };
+        cur.total++;
+        if (it.isCorrect) cur.correct++;
+        lMap.set(lid, cur);
+      });
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl ${pct >= 70 ? 'bg-emerald-100 text-clinical-emerald' : 'bg-amber-100 text-clinical-amber'} text-2xl font-bold">
+              ${pct}%
+            </div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Hoàn thành phiên luyện tập!</h2>
+              <p class="text-sm text-slate-500 mt-1">${escapeHtml(p.title)}</p>
+            </div>
+            <div class="grid grid-cols-3 gap-3 max-w-md mx-auto pt-2">
+              <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-xs text-emerald-700 font-medium">Đúng</div>
+                <div class="text-xl font-bold text-clinical-emerald">${p.correctCount} / ${total}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                <div class="text-xs text-rose-700 font-medium">Sai</div>
+                <div class="text-xl font-bold text-clinical-rose">${wrongItemsCount}</div>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs text-slate-600 font-medium">Thời gian</div>
+                <div class="text-xl font-bold text-slate-800">${formatMMSS(elapsedSec)}</div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-4 flex-wrap">
+              ${wrongItemsCount > 0 ? `
+                <button onclick="retrySessionWrongPractice()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-clinical-rose hover:bg-rose-700 text-white text-sm font-bold shadow-md transition-all">
+                  Làm lại các câu đã trả lời sai (${wrongItemsCount} câu)
+                </button>
+              ` : ''}
+              <button onclick="restartWholePractice()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-clinical-teal hover:bg-clinical-tealHover text-white text-sm font-semibold transition-all">
+                Luyện lại toàn bộ bài
+              </button>
+              <button onclick="resetPracticeToSetup()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-all">
+                Chọn bài khác
+              </button>
+            </div>
+          </div>
+
+          <!-- Lesson breakdown -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Phân tích theo bài học</h3>
+            <div class="space-y-2.5">
+              ${Array.from(lMap.values()).map(x => {
+                const lpct = Math.round((x.correct / x.total) * 100);
+                return `
+                  <div class="space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="font-medium text-slate-700 truncate pr-2">Bài ${x.lid}: ${escapeHtml(LESSON_MAP[x.lid] || '')}</span>
+                      <span class="font-bold shrink-0 ${lpct >= 70 ? 'text-clinical-emerald' : 'text-clinical-rose'}">${x.correct}/${x.total} (${lpct}%)</span>
+                    </div>
+                    <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div class="h-full ${lpct >= 70 ? 'bg-clinical-emerald' : 'bg-clinical-rose'} rounded-full" style="width:${lpct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Review list -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <h3 class="text-sm font-bold text-slate-900">Xem lại chi tiết từng câu (${total} câu)</h3>
+            <div class="space-y-3">
+              ${p.items.map((it, i) => `
+                <div class="p-4 rounded-xl border ${it.isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} space-y-2">
+                  <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="font-bold text-slate-700">Câu ${i + 1} · STT gốc #${it.q.id}</span>
+                    <span class="px-2 py-0.5 rounded font-semibold ${it.isCorrect ? 'bg-emerald-100 text-clinical-emerald' : 'bg-rose-100 text-clinical-rose'}">${it.isCorrect ? 'Đúng' : 'Sai'}</span>
+                  </div>
+                  <div class="text-sm font-semibold text-slate-900">${escapeHtml(it.q.question)}</div>
+                  <div class="text-xs text-slate-700 space-y-1">
+                    <div><span class="font-semibold">Đáp án đúng:</span> <span class="text-clinical-emerald font-medium">${escapeHtml(it.q.options[it.q.answer] || '')}</span></div>
+                    ${!it.isCorrect ? `<div><span class="font-semibold">Bạn đã chọn:</span> <span class="text-clinical-rose font-medium">${escapeHtml(it.q.options[it.selectedOrigIdx] || '')}</span></div>` : ''}
+                    <div class="pt-1 text-slate-600"><strong>Giải thích:</strong> ${escapeHtml(it.q.explanation || '')}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function answerPracticeOption(shuffledIdx) {
+      const p = State.practice;
+      const item = p.items[p.currentIdx];
+      if (!item || item.answered) return; // Strict 1-attempt lock
+      const opt = item.shuffledOptions[shuffledIdx];
+      if (!opt) return;
+
+      item.answered = true;
+      item.selectedOrigIdx = opt.origIdx;
+      item.isCorrect = opt.origIdx === item.q.answer;
+      if (item.isCorrect) {
+        p.correctCount++;
+      } else {
+        p.wrongCount++;
+        p.sessionWrongIds.push(item.q.id);
+      }
+      await recordAnswerResult(item.q.id, item.isCorrect);
+      renderPractice();
+    }
+
+    function nextPracticeQuestion() {
+      const p = State.practice;
+      if (p.currentIdx < p.items.length - 1) {
+        p.currentIdx++;
+        renderPractice();
+      } else {
+        p.endTime = Date.now();
+        p.mode = 'done';
+        renderPractice();
+      }
+    }
+
+    function confirmExitPractice() {
+      openModal({
+        title: 'Thoát phiên luyện tập?',
+        bodyHtml: '<p>Tiến độ các câu bạn đã trả lời đã được lưu tự động. Bạn có muốn quay về màn hình thiết lập luyện tập không?</p>',
+        footerButtons: [
+          { label: 'Tiếp tục luyện', className: 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium' },
+          { label: 'Thoát phiên', className: 'px-4 py-2 rounded-xl bg-clinical-rose hover:bg-rose-700 text-white text-sm font-semibold', onClick: () => resetPracticeToSetup() }
+        ]
+      });
+    }
+
+    function retrySessionWrongPractice() {
+      const ids = State.practice.sessionWrongIds.slice();
+      launchPracticeByIds(ids, `Làm lại câu sai trong phiên (${ids.length} câu)`);
+    }
+
+    function restartWholePractice() {
+      const ids = State.practice.items.map(it => it.q.id);
+      launchPracticeByIds(ids, State.practice.title);
+    }
+
+    function resetPracticeToSetup() {
+      State.practice.mode = 'setup';
+      renderPractice();
+    }
+
+    // =========================================================================
+    // 9. VIEW: MOCK EXAM MODE (Thi thử)
+    // =========================================================================
+    function getExamScopeQuestions() {
+      const e = State.exam;
+      if (e.scopeMode === 'lessons' && e.selectedLessons.length > 0) {
+        const set = new Set(e.selectedLessons.map(Number));
+        return State.questions.filter(q => set.has(q.lessonId));
+      }
+      return State.questions.slice();
+    }
+
+    function stopExamTimer() {
+      if (State.exam.timerId) {
+        clearInterval(State.exam.timerId);
+        State.exam.timerId = null;
+      }
+    }
+
+    function startExam() {
+      const e = State.exam;
+      const pool = getExamScopeQuestions();
+      if (pool.length < e.size) {
+        showToast(`Phạm vi hiện tại chỉ có ${pool.length} câu, chưa đủ đề ${e.size} câu.`, 'warning');
+        return;
+      }
+      const chosen = shuffleArray(pool).slice(0, e.size);
+      e.items = chosen.map(q => ({
+        q,
+        shuffledOptions: buildShuffledOptions(q, true),
+        selectedOrigIdx: null,
+        flagged: false
+      }));
+      e.currentIdx = 0;
+      e.startTime = Date.now();
+      e.remainingSec = e.durationMin * 60;
+      e.mode = 'active';
+      stopExamTimer();
+      e.timerId = setInterval(() => {
+        e.remainingSec--;
+        const timerEl = document.getElementById('examTimerDisplay');
+        if (timerEl) {
+          timerEl.textContent = formatMMSS(e.remainingSec);
+          if (e.remainingSec < 300) {
+            timerEl.className = 'px-3 py-1.5 rounded-xl bg-rose-600 text-white font-mono text-sm sm:text-base font-bold timer-urgent';
+          } else if (e.remainingSec < 600) {
+            timerEl.className = 'px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 border border-amber-300 font-mono text-sm sm:text-base font-bold';
+          }
+        }
+        if (e.remainingSec <= 0) {
+          stopExamTimer();
+          showToast('Hết giờ làm bài! Hệ thống tự động nộp bài.', 'warning');
+          finalizeExamSubmit();
+        }
+      }, 1000);
+      renderExam();
+    }
+
+    function confirmSubmitExam() {
+      const e = State.exam;
+      const answered = e.items.filter(x => x.selectedOrigIdx !== null).length;
+      const unanswered = e.items.length - answered;
+      const flagged = e.items.filter(x => x.flagged).length;
+      openModal({
+        title: 'Xác nhận nộp bài thi',
+        bodyHtml: `
+          <div class="space-y-3">
+            <p>Bạn có chắc chắn muốn nộp bài thi ngay bây giờ?</p>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-3 rounded-xl bg-teal-50 border border-teal-200"><div class="text-xs text-teal-700">Đã trả lời</div><div class="text-lg font-bold text-clinical-teal">${answered}</div></div>
+              <div class="p-3 rounded-xl bg-slate-100 border border-slate-200"><div class="text-xs text-slate-600">Chưa làm</div><div class="text-lg font-bold text-slate-800">${unanswered}</div></div>
+              <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-xs text-amber-700">Đánh dấu</div><div class="text-lg font-bold text-clinical-amber">${flagged}</div></div>
+            </div>
+          </div>
+        `,
+        footerButtons: [
+          { label: 'Tiếp tục làm bài', className: 'px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium' },
+          { label: 'Nộp bài ngay', className: 'px-5 py-2 rounded-xl bg-clinical-teal hover:bg-clinical-tealHover text-white text-sm font-bold', onClick: () => finalizeExamSubmit() }
+        ]
+      });
+    }
+
+    async function finalizeExamSubmit() {
+      stopExamTimer();
+      const e = State.exam;
+      const elapsedSec = Math.min(e.durationMin * 60, Math.max(1, Math.round((Date.now() - e.startTime) / 1000)));
+      let correct = 0;
+      const wrongIds = [];
+      const snapshot = [];
+
+      for (const it of e.items) {
+        const isCorrect = it.selectedOrigIdx !== null && it.selectedOrigIdx === it.q.answer;
+        if (isCorrect) correct++;
+        else if (it.selectedOrigIdx !== null) wrongIds.push(it.q.id);
+        // Save wrong/correct to progress bank as well
+        if (it.selectedOrigIdx !== null) {
+          await recordAnswerResult(it.q.id, isCorrect);
+        }
+        snapshot.push({
+          id: it.q.id,
+          lessonId: it.q.lessonId,
+          question: it.q.question,
+          optionsShown: it.shuffledOptions.map(o => o.text),
+          origOrder: it.shuffledOptions.map(o => o.origIdx),
+          answerOrigIdx: it.q.answer,
+          selectedOrigIdx: it.selectedOrigIdx,
+          explanation: it.q.explanation || '',
+          isCorrect
+        });
+      }
+
+      const record = {
+        id: 'exam_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        timestamp: Date.now(),
+        total: e.items.length,
+        correct,
+        durationMin: e.durationMin,
+        elapsedSec,
+        wrongIds,
+        snapshot
+      };
+      await Storage.put('history', record);
+      State.history.unshift(record);
+      e.lastRecord = record;
+      e.reviewFilter = 'all';
+      e.mode = 'result';
+      renderExam();
+    }
+
+    function renderExam() {
+      const container = document.getElementById('view-exam');
+      const e = State.exam;
+
+      if (e.mode === 'setup') {
+        const poolCount = getExamScopeQuestions().length;
+        const sizes = [20, 40, 50, 100];
+        const durations = [40, 60];
+        const canStart = poolCount >= e.size;
+
+        container.innerHTML = `
+          <div class="max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-6">
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-slate-900">Thiết lập đề thi thử Nhi khoa</h2>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Mỗi lần thi tự động <strong>xáo trộn cả thứ tự câu hỏi lẫn đáp án A/B/C/D</strong>. Bạn có thể đổi đáp án và đánh dấu xem lại trước khi nộp bài.</p>
+              </div>
+
+              <!-- Size pills -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-2">Số lượng câu hỏi</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  ${sizes.map(sz => {
+                    const active = e.size === sz;
+                    const enough = poolCount >= sz;
+                    return `
+                      <button type="button" onclick="selectExamSize(${sz})" class="py-3 px-4 rounded-xl border-2 text-sm font-bold transition-all ${active ? 'border-clinical-teal bg-teal-50 text-clinical-teal shadow-xs' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'} ${!enough ? 'opacity-50' : ''}">
+                        ${sz} câu
+                        ${!enough ? `<span class="block text-[10px] font-normal text-rose-600 mt-0.5">Thiếu (${poolCount}/${sz})</span>` : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Duration pills -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-2">Thời gian làm bài</label>
+                <div class="grid grid-cols-2 gap-2.5 max-w-sm">
+                  ${durations.map(d => {
+                    const active = e.durationMin === d;
+                    return `
+                      <button type="button" onclick="selectExamDuration(${d})" class="py-3 px-4 rounded-xl border-2 text-sm font-bold transition-all ${active ? 'border-clinical-sky bg-sky-50 text-clinical-sky' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'}">
+                        ${d} phút
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Scope -->
+              <div class="space-y-2.5">
+                <label class="block text-xs font-semibold text-slate-700">Phạm vi đề thi</label>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="setExamScope('all')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${e.scopeMode === 'all' ? 'bg-clinical-teal text-white border-clinical-teal' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
+                    Ngẫu nhiên toàn bộ 38 bài (${State.questions.length} câu)
+                  </button>
+                  <button type="button" onclick="setExamScope('lessons')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-all ${e.scopeMode === 'lessons' ? 'bg-clinical-teal text-white border-clinical-teal' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}">
+                    Chọn bài học cụ thể (${e.selectedLessons.length})
+                  </button>
+                </div>
+                ${e.scopeMode === 'lessons' ? `
+                  <div class="max-h-56 overflow-y-auto p-3 rounded-xl border border-slate-200 bg-slate-50 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    ${LESSONS.map(l => {
+                      const cnt = State.questions.filter(q => q.lessonId === l.id).length;
+                      const checked = e.selectedLessons.includes(l.id);
+                      return `
+                        <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs cursor-pointer hover:border-teal-300">
+                          <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleExamLesson(${l.id})" class="accent-clinical-teal" />
+                          <span class="truncate flex-1">Bài ${l.id}: ${escapeHtml(l.title)}</span>
+                          <span class="text-slate-400 shrink-0">${cnt}</span>
+                        </label>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : ''}
+              </div>
+
+              ${!canStart ? `
+                <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-800">
+                  Phạm vi đã chọn hiện có <strong>${poolCount} câu</strong>, chưa đủ để tạo đề <strong>${e.size} câu</strong>. Hãy chọn số câu nhỏ hơn, mở rộng phạm vi hoặc nạp thêm câu hỏi JSON.
+                </div>
+              ` : ''}
+
+              <div class="flex items-center justify-end pt-2 border-t border-slate-100">
+                <button onclick="startExam()" ${!canStart ? 'disabled' : ''} class="px-7 py-3 rounded-xl text-sm font-bold shadow-sm transition-all ${canStart ? 'bg-clinical-teal hover:bg-clinical-tealHover text-white' : 'bg-slate-200 text-slate-400 cursor-not-allowed'}">
+                  Bắt đầu làm bài thi →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (e.mode === 'active') {
+        const item = e.items[e.currentIdx];
+        const q = item.q;
+        const answeredCount = e.items.filter(x => x.selectedOrigIdx !== null).length;
+        const timerClass = e.remainingSec < 300
+          ? 'px-3 py-1.5 rounded-xl bg-rose-600 text-white font-mono text-sm sm:text-base font-bold timer-urgent'
+          : (e.remainingSec < 600
+              ? 'px-3 py-1.5 rounded-xl bg-amber-100 text-amber-800 border border-amber-300 font-mono text-sm sm:text-base font-bold'
+              : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800 font-mono text-sm sm:text-base font-bold');
+
+        container.innerHTML = `
+          <div class="space-y-4">
+            <!-- Sticky Exam Header -->
+            <div class="sticky top-16 z-30 bg-white/95 backdrop-blur rounded-2xl border border-slate-200 shadow-sm px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="text-sm font-bold text-slate-900 truncate">Đề thi thử ${e.items.length} câu</span>
+                <span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-teal-50 text-clinical-teal text-xs font-semibold">Đã làm: ${answeredCount} / ${e.items.length}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <div id="examTimerDisplay" class="${timerClass}">${formatMMSS(e.remainingSec)}</div>
+                <button onclick="confirmSubmitExam()" class="px-4 py-2 rounded-xl bg-clinical-teal hover:bg-clinical-tealHover text-white text-xs sm:text-sm font-bold shadow-sm">
+                  Nộp bài
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+              <!-- Question card -->
+              <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-clinical-sky text-xs font-bold border border-sky-200">Câu ${e.currentIdx + 1} / ${e.items.length}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-medium">Bài ${q.lessonId}</span>
+                  </div>
+                  <button onclick="toggleExamFlag()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all flex items-center gap-1.5 ${item.flagged ? 'bg-amber-50 text-clinical-amber border-amber-300' : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'}">
+                    <span>${item.flagged ? '★' : '☆'}</span> Đánh dấu xem lại
+                  </button>
+                </div>
+
+                <div class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed whitespace-pre-wrap">${escapeHtml(q.question)}</div>
+
+                <div class="space-y-2.5">
+                  ${item.shuffledOptions.map((opt, idx) => {
+                    const selected = item.selectedOrigIdx === opt.origIdx;
+                    return `
+                      <button type="button" onclick="selectExamOption(${idx})" class="w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition-all flex items-start gap-3 ${selected ? 'border-clinical-teal bg-teal-50/70 text-teal-950' : 'border-slate-200 hover:border-teal-300 bg-white text-slate-800'}">
+                        <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${selected ? 'bg-clinical-teal text-white' : 'bg-slate-100 text-slate-700'}">${LETTERS[idx] || idx + 1}</span>
+                        <span class="text-sm sm:text-[15px] leading-relaxed flex-1">${escapeHtml(opt.text)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                  <button onclick="jumpExamIdx(${e.currentIdx - 1})" ${e.currentIdx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 ${e.currentIdx === 0 ? 'text-slate-300 cursor-not-allowed' : 'text-slate-700 hover:bg-slate-50'}">
+                    ← Câu trước
+                  </button>
+                  ${e.currentIdx < e.items.length - 1 ? `
+                    <button onclick="jumpExamIdx(${e.currentIdx + 1})" class="px-5 py-2.5 rounded-xl bg-clinical-sky hover:bg-sky-800 text-white text-sm font-semibold">
+                      Câu tiếp theo →
+                    </button>
+                  ` : `
+                    <button onclick="confirmSubmitExam()" class="px-5 py-2.5 rounded-xl bg-clinical-teal hover:bg-clinical-tealHover text-white text-sm font-bold">
+                      Hoàn tất &amp; Nộp bài
+                    </button>
+                  `}
+                </div>
+              </div>
+
+              <!-- Question Palette -->
+              <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-sm font-bold text-slate-900">Bảng câu hỏi</h3>
+                  <span class="text-xs text-slate-500">${answeredCount}/${e.items.length}</span>
+                </div>
+                <div class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-80 overflow-y-auto pr-1">
+                  ${e.items.map((it, idx) => {
+                    const isCur = idx === e.currentIdx;
+                    const isAns = it.selectedOrigIdx !== null;
+                    let cls = 'relative h-9 rounded-lg text-xs font-bold border transition-all ';
+                    if (isAns) cls += 'bg-clinical-teal text-white border-clinical-teal ';
+                    else cls += 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 ';
+                    if (isCur) cls += 'ring-2 ring-clinical-sky ring-offset-1 ';
+                    return `
+                      <button type="button" onclick="jumpExamIdx(${idx})" class="${cls}">
+                        ${idx + 1}
+                        ${it.flagged ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-clinical-amber border border-white"></span>' : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <div class="flex flex-wrap gap-3 text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+                  <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span>Chưa làm</span>
+                  <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-clinical-teal"></span>Đã làm</span>
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-clinical-amber"></span>Đánh dấu</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // Mode: result
+      renderExamResultView(container, e.lastRecord);
+    }
+
+    function renderExamResultView(container, rec) {
+      if (!rec) { State.exam.mode = 'setup'; renderExam(); return; }
+      const pct = rec.total ? Math.round((rec.correct / rec.total) * 100) : 0;
+      const score10 = formatScore10(rec.correct, rec.total);
+      const passed = pct >= 50;
+      const filter = State.exam.reviewFilter || 'all';
+
+      // Per lesson
+      const lMap = new Map();
+      (rec.snapshot || []).forEach(s => {
+        const cur = lMap.get(s.lessonId) || { lid: s.lessonId, total: 0, correct: 0 };
+        cur.total++;
+        if (s.isCorrect) cur.correct++;
+        lMap.set(s.lessonId, cur);
+      });
+
+      const filteredSnap = (rec.snapshot || []).filter(s => {
+        if (filter === 'wrong') return s.selectedOrigIdx !== null && !s.isCorrect;
+        if (filter === 'correct') return s.isCorrect;
+        if (filter === 'unanswered') return s.selectedOrigIdx === null;
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="max-w-4xl mx-auto space-y-5">
+          <!-- Big Score Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold ${passed ? 'bg-emerald-100 text-clinical-emerald' : 'bg-rose-100 text-clinical-rose'}">
+                  ${passed ? 'ĐẠT YÊU CẦU' : 'CẦN ÔN LẠI THÊM'}
+                </span>
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Kết quả bài thi thử (${rec.total} câu)</h2>
+                <p class="text-xs text-slate-500">Nộp lúc: ${formatDateTime(rec.timestamp)} · Thời gian: ${formatMMSS(rec.elapsedSec)} / ${rec.durationMin}:00</p>
+              </div>
+              <div class="text-center md:text-right">
+                <div class="text-4xl sm:text-5xl font-bold ${passed ? 'text-clinical-teal' : 'text-clinical-rose'}">${score10}<span class="text-lg text-slate-400 font-medium"> / 10</span></div>
+                <div class="text-sm font-semibold text-slate-600 mt-0.5">${rec.correct} / ${rec.total} câu đúng (${pct}%)</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100">
+              ${(rec.wrongIds && rec.wrongIds.length) ? `
+                <button onclick="launchPracticeByIds(${JSON.stringify(rec.wrongIds)}, 'Làm lại câu sai từ bài thi (${rec.wrongIds.length} câu)')" class="px-5 py-2.5 rounded-xl bg-clinical-rose hover:bg-rose-700 text-white text-sm font-bold shadow-sm">
+                  Làm lại các câu sai trong đề này (${rec.wrongIds.length})
+                </button>
+              ` : ''}
+              <button onclick="State.exam.mode='setup'; renderExam();" class="px-5 py-2.5 rounded-xl bg-clinical-teal hover:bg-clinical-tealHover text-white text-sm font-semibold">
+                Thi đề mới
+              </button>
+              <button onclick="switchTab('history')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">
+                Xem lịch sử thi
+              </button>
+            </div>
+          </div>
+
+          <!-- Per-lesson stats -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">Kết quả theo từng bài học</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${Array.from(lMap.values()).map(x => {
+                const lpct = Math.round((x.correct / x.total) * 100);
+                return `
+                  <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs gap-2">
+                      <span class="font-medium text-slate-700 truncate">Bài ${x.lid}: ${escapeHtml(LESSON_MAP[x.lid] || '')}</span>
+                      <span class="font-bold shrink-0 ${lpct >= 50 ? 'text-clinical-emerald' : 'text-clinical-rose'}">${x.correct}/${x.total} (${lpct}%)</span>
+                    </div>
+                    <div class="h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full ${lpct >= 50 ? 'bg-clinical-emerald' : 'bg-clinical-rose'} rounded-full" style="width:${lpct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Question Review -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">Xem lại chi tiết bài thi</h3>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                ${[
+                  { k: 'all', label: 'Tất cả' },
+                  { k: 'wrong', label: 'Câu sai' },
+                  { k: 'correct', label: 'Câu đúng' },
+                  { k: 'unanswered', label: 'Chưa làm' }
+                ].map(f => `
+                  <button onclick="State.exam.reviewFilter='${f.k}'; renderExam();" class="px-3 py-1.5 rounded-lg font-semibold border transition-all ${filter === f.k ? 'bg-clinical-teal text-white border-clinical-teal' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                    ${f.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${filteredSnap.length === 0 ? '<p class="text-sm text-slate-500 py-4 text-center">Không có câu hỏi nào trong bộ lọc này.</p>' : ''}
+              ${filteredSnap.map((s, idx) => {
+                const origOrder = s.origOrder || [0,1,2,3];
+                const isUnans = s.selectedOrigIdx === null;
+                const badge = isUnans
+                  ? '<span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 font-semibold">Chưa làm</span>'
+                  : (s.isCorrect
+                      ? '<span class="px-2 py-0.5 rounded bg-emerald-100 text-clinical-emerald font-semibold">Đúng</span>'
+                      : '<span class="px-2 py-0.5 rounded bg-rose-100 text-clinical-rose font-semibold">Sai</span>');
+                return `
+                  <div class="p-4 rounded-xl border ${isUnans ? 'border-slate-200 bg-slate-50/50' : (s.isCorrect ? 'border-emerald-200 bg-emerald-50/20' : 'border-rose-200 bg-rose-50/20')} space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-bold text-slate-700">STT gốc #${s.id} · Bài ${s.lessonId}</span>
+                      ${badge}
+                    </div>
+                    <div class="text-sm font-semibold text-slate-900">${escapeHtml(s.question)}</div>
+                    <div class="space-y-1 text-xs">
+                      ${(s.optionsShown || []).map((txt, oIdx) => {
+                        const origIdx = origOrder[oIdx];
+                        const isCor = origIdx === s.answerOrigIdx;
+                        const isSel = origIdx === s.selectedOrigIdx;
+                        let cls = 'px-3 py-1.5 rounded-lg border ';
+                        if (isCor) cls += 'bg-emerald-50 border-emerald-300 text-emerald-900 font-semibold';
+                        else if (isSel && !isCor) cls += 'bg-rose-50 border-rose-300 text-rose-900 font-semibold';
+                        else cls += 'bg-white border-slate-100 text-slate-600';
+                        return `<div class="${cls}"><strong>${LETTERS[oIdx]}.</strong> ${escapeHtml(txt)} ${isCor ? ' ✓' : (isSel ? ' (Bạn chọn)' : '')}</div>`;
+                      }).join('')}
+                    </div>
+                    <div class="text-xs text-slate-700 bg-white/80 p-2.5 rounded-lg border border-slate-100"><strong>Giải thích:</strong> ${escapeHtml(s.explanation)}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectExamSize(sz) { State.exam.size = sz; renderExam(); }
+    function selectExamDuration(d) { State.exam.durationMin = d; renderExam(); }
+    function setExamScope(mode) { State.exam.scopeMode = mode; renderExam(); }
+    function toggleExamLesson(lid) {
+      const arr = State.exam.selectedLessons;
+      const i = arr.indexOf(lid);
+      if (i >= 0) arr.splice(i, 1); else arr.push(lid);
+      renderExam();
+    }
+    function selectExamOption(shuffledIdx) {
+      const e = State.exam;
+      const it = e.items[e.currentIdx];
+      it.selectedOrigIdx = it.shuffledOptions[shuffledIdx].origIdx;
+      renderExam();
+    }
+    function toggleExamFlag() {
+      const it = State.exam.items[State.exam.currentIdx];
+      it.flagged = !it.flagged;
+      renderExam();
+    }
+    function jumpExamIdx(idx) {
+      if (idx < 0 || idx >= State.exam.items.length) return;
+      State.exam.currentIdx = idx;
+      renderExam();
+    }
+
+    // =========================================================================
+    // 10. VIEW: EXAM HISTORY (Lịch sử thi)
+    // =========================================================================
+    function renderHistory() {
+      const container = document.getElementById('view-history');
+      const hist = State.history;
+
+      // Build SVG trend chart (up to last 12 attempts, oldest -> newest left -> right)
+      const recent = hist.slice(0, 12).reverse();
+      let chartHtml = '<p class="text-sm text-slate-400 text-center py-8">Chưa có dữ liệu thi thử để vẽ biểu đồ xu hướng.</p>';
+      if (recent.length > 0) {
+        const w = 640, h = 190, padL = 36, padR = 16, padT = 16, padB = 30;
+        const innerW = w - padL - padR;
+        const innerH = h - padT - padB;
+        const pts = recent.map((r, i) => {
+          const score = (r.correct / r.total) * 10;
+          const x = recent.length === 1 ? padL + innerW / 2 : padL + (i / (recent.length - 1)) * innerW;
+          const y = padT + innerH - (score / 10) * innerH;
+          return { x, y, score, label: `L${i + 1}` };
+        });
+        const polyline = pts.map(p => `${p.x},${p.y}`).join(' ');
+        const gridY = [0, 2.5, 5, 7.5, 10].map(v => {
+          const y = padT + innerH - (v / 10) * innerH;
+          return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E2E8F0" stroke-dasharray="3,3" />
+                  <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#64748B">${v}</text>`;
+        }).join('');
+        chartHtml = `
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto">
+            ${gridY}
+            ${pts.length > 1 ? `<polyline fill="none" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${polyline}" />` : ''}
+            ${pts.map(p => `
+              <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#0F766E" stroke="#fff" stroke-width="2" />
+              <text x="${p.x}" y="${p.y - 9}" text-anchor="middle" font-size="10" font-weight="700" fill="#0F766E">${p.score.toFixed(1)}</text>
+              <text x="${p.x}" y="${h - 10}" text-anchor="middle" font-size="10" fill="#64748B">${p.label}</text>
+            `).join('')}
+          </svg>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- Chart card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h2 class="text-base sm:text-lg font-bold text-slate-900">Biểu đồ xu hướng điểm thi (/10)</h2>
+                <p class="text-xs text-slate-500">Hiển thị tối đa 12 lần thi thử gần nhất.</p>
+              </div>
+              ${hist.length > 0 ? `
+                <button onclick="confirmClearAllHistory()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-clinical-rose bg-rose-50 hover:bg-rose-100 border border-rose-200">
+                  Xóa toàn bộ lịch sử
+                </button>
+              ` : ''}
+            </div>
+            ${chartHtml}
+          </div>
+
+          <!-- History list -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Danh sách các lần thi (${hist.length})</h3>
+            </div>
+            ${hist.length === 0 ? `
+              <div class="p-10 text-center space-y-3">
+                <p class="text-sm text-slate-500">Bạn chưa thực hiện bài thi thử nào.</p>
+                <button onclick="switchTab('exam')" class="px-4 py-2 rounded-xl bg-clinical-teal text-white text-sm font-semibold">Thi thử ngay</button>
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs sm:text-sm">
+                  <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                    <tr>
+                      <th class="px-4 py-3">Lần</th>
+                      <th class="px-4 py-3">Ngày giờ</th>
+                      <th class="px-4 py-3">Đề thi</th>
+                      <th class="px-4 py-3">Thời gian</th>
+                      <th class="px-4 py-3">Đúng/Tổng</th>
+                      <th class="px-4 py-3">Điểm (/10)</th>
+                      <th class="px-4 py-3 text-right">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${hist.map((h, i) => {
+                      const pct = h.total ? Math.round((h.correct / h.total) * 100) : 0;
+                      const score10 = formatScore10(h.correct, h.total);
+                      return `
+                        <tr class="hover:bg-slate-50/70">
+                          <td class="px-4 py-3 font-bold text-slate-700">#${hist.length - i}</td>
+                          <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${formatDateTime(h.timestamp)}</td>
+                          <td class="px-4 py-3 text-slate-700">${h.total} câu · ${h.durationMin} phút</td>
+                          <td class="px-4 py-3 font-mono text-slate-600">${formatMMSS(h.elapsedSec)}</td>
+                          <td class="px-4 py-3 font-medium">${h.correct}/${h.total} (${pct}%)</td>
+                          <td class="px-4 py-3 font-bold ${pct >= 50 ? 'text-clinical-teal' : 'text-clinical-rose'}">${score10}</td>
+                          <td class="px-4 py-3 text-right whitespace-nowrap space-x-1.5">
+                            <button onclick="openHistoryReview('${h.id}')" class="px-2.5 py-1 rounded-lg bg-teal-50 text-clinical-teal hover:bg-teal-100 text-xs font-semibold">Xem lại</button>
+                            ${(h.wrongIds && h.wrongIds.length) ? `<button onclick="launchPracticeByIds(${JSON.stringify(h.wrongIds)}, 'Làm lại câu sai đề #${hist.length - i}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-clinical-rose hover:bg-rose-100 text-xs font-semibold">Làm lại sai</button>` : ''}
+                            <button onclick="deleteHistoryItem('${h.id}')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 hover:bg-rose-100 hover:text-clinical-rose text-xs font-semibold">Xóa</button>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function openHistoryReview(id) {
+      const rec = State.history.find(h => h.id === id);
+      if (!rec) return;
+      State.exam.lastRecord = rec;
+      State.exam.reviewFilter = 'all';
+      State.exam.mode = 'result';
+      switchTab('exam');
+    }
+
+    async function deleteHistoryItem(id) {
+      await Storage.delete('history', id);
+      State.history = State.history.filter(h => h.id !== id);
+      showToast('Đã xóa bản ghi lịch sử thi.', 'info');
+      renderHistory();
+    }
+
+    function confirmClearAllHistory() {
+      openModal({
+        title: 'Xóa toàn bộ lịch sử thi?',
+        bodyHtml: '<p>Hành động này sẽ xóa vĩnh viễn tất cả các lần thi thử đã lưu.</p>',
+        footerButtons: [
+          { label: 'Hủy', className: 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium' },
+          { label: 'Xóa toàn bộ', className: 'px-4 py-2 rounded-xl bg-clinical-rose text-white text-sm font-bold', onClick: async () => {
+            await Storage.clear('history');
+            State.history = [];
+            renderHistory();
+            showToast('Đã xóa toàn bộ lịch sử thi.', 'info');
+          }}
+        ]
+      });
+    }
+
+    // =========================================================================
+    // 11. VIEW: QUESTION BANK MANAGER & JSON IMPORTER (Kho 8.000 câu & Nhập JSON)
+    // =========================================================================
+    function renderBank() {
+      const container = document.getElementById('view-bank');
+      const b = State.bank;
+      const totalLoaded = State.questions.length;
+      const pct = ((totalLoaded / MAX_SLOTS) * 100).toFixed(2);
+      const wrongCount = Array.from(State.wrongSet).filter(id => State.questionMap.has(id)).length;
+
+      // Range selector buttons (1-500 ... 7501-8000)
+      const ranges = [];
+      for (let start = 1; start <= MAX_SLOTS; start += 500) {
+        ranges.push({ start, end: start + 499 });
+      }
+
+      // Slot grid for active 500 range
+      const slotCells = [];
+      for (let id = b.slotRangeStart; id <= b.slotRangeStart + 499; id++) {
+        const filled = State.questionMap.has(id);
+        slotCells.push(
+          filled
+            ? `<button type="button" onclick="previewQuestionModal(${id})" title="Câu #${id} (đã nạp)" class="h-6 rounded text-[10px] font-semibold bg-clinical-teal text-white hover:bg-clinical-tealHover transition-colors">${id}</button>`
+            : `<div title="Vị trí #${id} (trống)" class="h-6 rounded text-[10px] bg-slate-100 text-slate-300 flex items-center justify-center select-none">${id}</div>`
+        );
+      }
+
+      // Filtered table
+      const query = b.searchQuery.trim().toLowerCase();
+      const filteredQs = State.questions.filter(q => {
+        if (b.filterLesson !== 'all' && q.lessonId !== Number(b.filterLesson)) return false;
+        if (query) {
+          const inText = (q.question || '').toLowerCase().includes(query);
+          const inId = String(q.id).includes(query);
+          return inText || inId;
+        }
+        return true;
+      });
+      const totalPages = Math.max(1, Math.ceil(filteredQs.length / b.pageSize));
+      if (b.page > totalPages) b.page = totalPages;
+      const startIdx = (b.page - 1) * b.pageSize;
+      const pageRows = filteredQs.slice(startIdx, startIdx + b.pageSize);
+
+      container.innerHTML = `
+        <div class="space-y-5">
+          <!-- Capacity Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-lg font-bold text-slate-900">Kho 8.000 câu hỏi Nhi khoa</h2>
+                <p class="text-xs text-slate-500">Đã nạp: <strong class="text-clinical-teal">${totalLoaded.toLocaleString('vi-VN')} / 8.000 câu</strong> (${pct}%) · Câu 1 → Câu 8.000</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="downloadSampleJson()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">Tải JSON mẫu</button>
+                <button onclick="exportCurrentBankJson()" class="px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-clinical-sky border border-sky-200 text-xs font-semibold">Xuất kho (.json)</button>
+                <button onclick="confirmRestoreInitial100()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-semibold">Khôi phục 100 câu gốc</button>
+                ${wrongCount > 0 ? `<button onclick="launchWrongBankPractice()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-clinical-rose border border-rose-200 text-xs font-semibold">Xem kho câu sai (${wrongCount})</button>` : ''}
+              </div>
+            </div>
+            <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-clinical-teal to-clinical-sky rounded-full transition-all" style="width:${Math.max(1.25, Math.min(100, (totalLoaded / MAX_SLOTS) * 100))}%"></div>
+            </div>
+          </div>
+
+          <!-- JSON Importer -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">Nhập câu hỏi từ file JSON</h3>
+                <p class="text-xs text-slate-500">Lưu trữ nguyên văn 100% nội dung gốc (không tự sửa câu chữ hay dấu câu).</p>
+              </div>
+              <div class="flex items-center gap-3 text-xs font-medium">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="mergeMode" value="overwrite" ${b.mergeMode === 'overwrite' ? 'checked' : ''} onchange="State.bank.mergeMode='overwrite'" class="accent-clinical-teal" />
+                  Ghi đè câu trùng ID
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="mergeMode" value="keep" ${b.mergeMode === 'keep' ? 'checked' : ''} onchange="State.bank.mergeMode='keep'" class="accent-clinical-teal" />
+                  Giữ câu cũ khi trùng ID
+                </label>
+              </div>
+            </div>
+
+            <div id="dropZone" class="border-2 border-dashed border-teal-300 bg-teal-50/40 hover:bg-teal-50 rounded-2xl p-6 text-center cursor-pointer transition-colors">
+              <input id="jsonFileInput" type="file" accept=".json,application/json" class="hidden" />
+              <div class="text-sm font-bold text-teal-900">Kéo thả file .json vào đây hoặc bấm để chọn file</div>
+              <p class="text-xs text-teal-700/80 mt-1">Hỗ trợ mảng JSON chuẩn: <code>[{"id":1,"lessonId":1,"question":"...","options":["...","...","...","..."],"answer":1,"explanation":"..."}]</code></p>
+            </div>
+          </div>
+
+          <!-- 8.000 Slot Map -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-900">Bản đồ 8.000 vị trí câu hỏi</h3>
+              <div class="flex items-center gap-3 text-[11px] text-slate-500">
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-clinical-teal"></span>Đã nạp (bấm xem trước)</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-200"></span>Trống</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${ranges.map(r => `
+                <button type="button" onclick="State.bank.slotRangeStart=${r.start}; renderBank();" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all ${b.slotRangeStart === r.start ? 'bg-clinical-teal text-white border-clinical-teal' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                  ${r.start}–${r.end}
+                </button>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-10 sm:grid-cols-20 lg:grid-cols-25 gap-1 pt-2" style="grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));">
+              ${slotCells.join('')}
+            </div>
+          </div>
+
+          <!-- Searchable Questions Table -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+              <div class="flex flex-col sm:flex-row gap-2 flex-1">
+                <input id="bankSearch" type="text" placeholder="Tìm theo ID hoặc nội dung câu hỏi..." value="${escapeHtml(b.searchQuery)}" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-clinical-teal" />
+                <select id="bankLessonFilter" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-clinical-teal">
+                  <option value="all" ${b.filterLesson === 'all' ? 'selected' : ''}>Tất cả 38 bài</option>
+                  ${LESSONS.map(l => `<option value="${l.id}" ${String(b.filterLesson) === String(l.id) ? 'selected' : ''}>Bài ${l.id}: ${escapeHtml(l.title)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="text-xs text-slate-500 font-medium shrink-0">Hiển thị ${filteredQs.length} câu</div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-3 w-16">ID</th>
+                    <th class="px-4 py-3 w-24">Bài học</th>
+                    <th class="px-4 py-3">Nội dung câu hỏi</th>
+                    <th class="px-4 py-3 w-24 text-right">Xem</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${pageRows.length === 0 ? '<tr><td colspan="4" class="px-4 py-8 text-center text-slate-400">Không tìm thấy câu hỏi phù hợp.</td></tr>' : ''}
+                  ${pageRows.map(q => `
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="px-4 py-3 font-bold text-clinical-teal">#${q.id}</td>
+                      <td class="px-4 py-3 text-slate-600">Bài ${q.lessonId}</td>
+                      <td class="px-4 py-3 text-slate-800 max-w-xl truncate">${escapeHtml(q.question)}</td>
+                      <td class="px-4 py-3 text-right">
+                        <button onclick="previewQuestionModal(${q.id})" class="px-2.5 py-1 rounded-lg bg-teal-50 text-clinical-teal hover:bg-teal-100 text-xs font-semibold">Chi tiết</button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Trang ${b.page} / ${totalPages}</span>
+              <div class="flex gap-1.5">
+                <button onclick="if(State.bank.page>1){State.bank.page--; renderBank();}" ${b.page <= 1 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white ${b.page <= 1 ? 'text-slate-300' : 'text-slate-700 hover:bg-slate-100'}">← Trước</button>
+                <button onclick="if(State.bank.page<${totalPages}){State.bank.page++; renderBank();}" ${b.page >= totalPages ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white ${b.page >= totalPages ? 'text-slate-300' : 'text-slate-700 hover:bg-slate-100'}">Sau →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Bind dropzone & file input
+      const dz = document.getElementById('dropZone');
+      const fi = document.getElementById('jsonFileInput');
+      dz.onclick = () => fi.click();
+      dz.ondragover = (ev) => { ev.preventDefault(); dz.classList.add('border-clinical-teal', 'bg-teal-100/60'); };
+      dz.ondragleave = () => dz.classList.remove('border-clinical-teal', 'bg-teal-100/60');
+      dz.ondrop = (ev) => {
+        ev.preventDefault();
+        dz.classList.remove('border-clinical-teal', 'bg-teal-100/60');
+        const file = ev.dataTransfer.files && ev.dataTransfer.files[0];
+        if (file) handleJsonFileImport(file);
+      };
+      fi.onchange = () => {
+        if (fi.files && fi.files[0]) handleJsonFileImport(fi.files[0]);
+      };
+
+      const searchEl = document.getElementById('bankSearch');
+      searchEl.addEventListener('input', () => {
+        State.bank.searchQuery = searchEl.value;
+        State.bank.page = 1;
+        renderBank();
+        const nextSearch = document.getElementById('bankSearch');
+        if (nextSearch) {
+          nextSearch.focus();
+          nextSearch.setSelectionRange(nextSearch.value.length, nextSearch.value.length);
+        }
+      });
+      document.getElementById('bankLessonFilter').addEventListener('change', (ev) => {
+        State.bank.filterLesson = ev.target.value;
+        State.bank.page = 1;
+        renderBank();
+      });
+    }
+
+    function previewQuestionModal(id) {
+      const q = State.questionMap.get(id);
+      if (!q) return;
+      openModal({
+        title: `Xem trước Câu #${q.id} — Bài ${q.lessonId}`,
+        bodyHtml: `
+          <div class="space-y-3">
+            <div class="text-xs font-semibold text-clinical-teal">${escapeHtml(LESSON_MAP[q.lessonId] || '')}</div>
+            <div class="text-sm sm:text-base font-semibold text-slate-900 whitespace-pre-wrap">${escapeHtml(q.question)}</div>
+            <div class="space-y-1.5">
+              ${(q.options || []).map((opt, idx) => `
+                <div class="p-2.5 rounded-xl border text-xs sm:text-sm ${idx === q.answer ? 'bg-emerald-50 border-emerald-300 text-emerald-950 font-semibold' : 'bg-slate-50 border-slate-200 text-slate-700'}">
+                  <strong>${LETTERS[idx] || idx + 1}.</strong> ${escapeHtml(opt)} ${idx === q.answer ? ' ✓ (Đáp án đúng)' : ''}
+                </div>
+              `).join('')}
+            </div>
+            <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap">
+              <strong>Giải thích:</strong> ${escapeHtml(q.explanation || 'Chưa có giải thích.')}
+            </div>
+          </div>
+        `
+      });
+    }
+
+    async function handleJsonFileImport(file) {
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!Array.isArray(data)) {
+          showToast('File JSON phải là một mảng danh sách câu hỏi [...].', 'error');
+          return;
+        }
+        const mergeMode = State.bank.mergeMode;
+        let added = 0, updated = 0, skipped = 0, invalid = 0;
+        const warnings = [];
+        const toPut = [];
+
+        // Find lowest empty slot pointer if an item lacks an id
+        let nextEmptyPtr = 1;
+        const getNextEmptyId = () => {
+          while (State.questionMap.has(nextEmptyPtr) && nextEmptyPtr <= MAX_SLOTS) nextEmptyPtr++;
+          return nextEmptyPtr <= MAX_SLOTS ? nextEmptyPtr++ : null;
+        };
+
+        for (let i = 0; i < data.length; i++) {
+          const raw = data[i];
+          if (!raw || typeof raw !== 'object' || typeof raw.question !== 'string' || !Array.isArray(raw.options) || typeof raw.answer !== 'number') {
+            invalid++;
+            continue;
+          }
+          let id = Number(raw.id);
+          if (!Number.isInteger(id) || id < 1 || id > MAX_SLOTS) {
+            id = getNextEmptyId();
+            if (!id) { invalid++; continue; }
+          }
+          const exists = State.questionMap.has(id);
+          if (exists && mergeMode === 'keep') {
+            skipped++;
+            continue;
+          }
+
+          // Non-blocking warnings (do NOT mutate text!)
+          if (raw.options.length !== 4) {
+            warnings.push(`ID #${id}: có ${raw.options.length} đáp án (khác 4).`);
+          }
+          for (const opt of raw.options) {
+            if (typeof opt === 'string' && (/^\s*tất cả/i.test(opt) || /^\s*không có đáp án/i.test(opt))) {
+              warnings.push(`ID #${id}: có đáp án dạng "${opt.slice(0, 30)}..." (giữ nguyên văn).`);
+              break;
+            }
+          }
+
+          // Store verbatim
+          const clean = {
+            id,
+            lessonId: Number(raw.lessonId) || 1,
+            question: raw.question,
+            options: raw.options,
+            answer: raw.answer,
+            explanation: raw.explanation !== undefined ? raw.explanation : ''
+          };
+          toPut.push(clean);
+          State.questionMap.set(id, clean);
+          if (exists) updated++; else added++;
+        }
+
+        await Storage.putMany('questions', toPut);
+        State.questions = Array.from(State.questionMap.values());
+        rebuildQuestionMap();
+        renderBank();
+
+        openModal({
+          title: 'Báo cáo nhập dữ liệu JSON',
+          bodyHtml: `
+            <div class="space-y-4">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-xs text-emerald-700">Thêm mới</div><div class="text-xl font-bold text-clinical-emerald">${added}</div></div>
+                <div class="p-3 rounded-xl bg-sky-50 border border-sky-200"><div class="text-xs text-sky-700">Cập nhật</div><div class="text-xl font-bold text-clinical-sky">${updated}</div></div>
+                <div class="p-3 rounded-xl bg-slate-100 border border-slate-200"><div class="text-xs text-slate-600">Bỏ qua</div><div class="text-xl font-bold text-slate-700">${skipped}</div></div>
+                <div class="p-3 rounded-xl bg-rose-50 border border-rose-200"><div class="text-xs text-rose-700">Lỗi định dạng</div><div class="text-xl font-bold text-clinical-rose">${invalid}</div></div>
+              </div>
+              ${warnings.length ? `
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 space-y-1 max-h-40 overflow-y-auto">
+                  <div class="text-xs font-bold text-amber-800">Cảnh báo kiểm tra chất lượng (${warnings.length}) — đã giữ nguyên văn bản gốc:</div>
+                  <ul class="list-disc list-inside text-xs text-amber-900 space-y-0.5">
+                    ${warnings.slice(0, 50).map(w => `<li>${escapeHtml(w)}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : '<p class="text-xs text-emerald-700 font-medium">Không có cảnh báo chất lượng nào.</p>'}
+            </div>
+          `
+        });
+      } catch (err) {
+        console.error(err);
+        showToast('Lỗi đọc file JSON: ' + err.message, 'error');
+      }
+    }
+
+    function downloadJson(obj, filename) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadSampleJson() {
+      downloadJson(INITIAL_QUESTIONS.slice(0, 3), 'mau_nhap_nhi_khoa.json');
+      showToast('Đã tải file JSON mẫu (3 câu).', 'success');
+    }
+
+    function exportCurrentBankJson() {
+      downloadJson(State.questions, `ngan_hang_nhi_khoa_${State.questions.length}_cau.json`);
+      showToast(`Đã xuất ${State.questions.length} câu hỏi.`, 'success');
+    }
+
+    function confirmRestoreInitial100() {
+      openModal({
+        title: 'Khôi phục 100 câu gốc ban đầu?',
+        bodyHtml: '<p>Thao tác này sẽ ghi đè 100 câu hỏi ID 1–100 về đúng nguyên văn gốc ban đầu (các câu ID 101–8000 vẫn được giữ nguyên).</p>',
+        footerButtons: [
+          { label: 'Hủy', className: 'px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium' },
+          { label: 'Khôi phục', className: 'px-4 py-2 rounded-xl bg-clinical-teal text-white text-sm font-bold', onClick: async () => {
+            await Storage.putMany('questions', INITIAL_QUESTIONS);
+            INITIAL_QUESTIONS.forEach(q => State.questionMap.set(q.id, q));
+            State.questions = Array.from(State.questionMap.values());
+            rebuildQuestionMap();
+            renderBank();
+            showToast('Đã khôi phục 100 câu hỏi gốc ban đầu.', 'success');
+          }}
+        ]
+      });
+    }
+
+    // =========================================================================
+    // 12. KEYBOARD SHORTCUTS & BOOTSTRAP
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT') return;
+      if (State.activeTab === 'practice' && State.practice.mode === 'active') {
+        const item = State.practice.items[State.practice.currentIdx];
+        if (!item) return;
+        if (!item.answered && ['1','2','3','4'].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (idx < item.shuffledOptions.length) answerPracticeOption(idx);
+        } else if (item.answered && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+          e.preventDefault();
+          nextPracticeQuestion();
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+      document.getElementById('modalOverlay').addEventListener('click', (e) => {
+        if (e.target.id === 'modalOverlay') closeModal();
+      });
+
+      await loadAllData();
+      document.getElementById('appLoading').classList.add('hidden');
+      switchTab('dashboard');
+    });
+  </script>
+</body>
+</html>
